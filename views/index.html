@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaliSiaga</title>
+  <link rel="icon" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- ===================== HALAMAN LOGIN ===================== -->
+  <template id="view-login" data-title="WaliSiaga - Portal Layanan & Pengaduan Kampus">
+
+  <!-- Background Gelembung 3D Melayang -->
+  <div class="bg-bubbles-3d">
+    <div class="bubble-3d bubble-1"></div>
+    <div class="bubble-3d bubble-2"></div>
+    <div class="bubble-3d bubble-3"></div>
+  </div>
+
+  <!-- Header / Navbar Sticky -->
+  <header>
+    <div class="navbar-brand">
+      <div class="logo-box">
+        <i class="fa-solid fa-shield-halved l-1"></i>
+      </div>
+      <div class="brand-text">
+        <h1>WaliSiaga</h1>
+        <span>SISTEM PENGADUAN INTEGRASI KAMPUS</span>
+      </div>
+    </div>
+    <div class="header-badge">
+      <i class="fa-solid fa-lock"></i>
+      <span>Akses Terenkripsi SHA-256</span>
+    </div>
+  </header>
+
+  <!-- ================= PORTAL AUTHENTIKASI ================= -->
+  <div class="portal-container" id="authPortal">
+    <div class="auth-card">
+      
+      <!-- Tab Pilihan Portal Akses -->
+      <div class="role-tabs">
+        <button class="role-tab active" id="tabMahasiswa" data-role="mahasiswa">
+          <i class="fa-solid fa-user-graduate"></i> Mahasiswa
+        </button>
+        <button class="role-tab" id="tabAdmin" data-role="admin">
+          <i class="fa-solid fa-user-shield"></i> Admin Satgas
+        </button>
+      </div>
+
+      <!-- 1. FORM MASUK MAHASISWA -->
+      <div id="sectionMahasiswaLogin">
+        <div class="form-header">
+          <h2>Masuk Portal Mahasiswa</h2>
+          <p>Silakan masukkan identitas akun terdaftar Anda</p>
+        </div>
+
+        <form id="formMahasiswa" action="/api/login" method="POST">
+          <div class="form-group">
+              <label>NIM / Email / No. WhatsApp <span class="req">*</span></label>
+              <div class="input-box">
+                  <i class="fa-solid fa-id-card"></i>
+                  <input type="text" name="identifier" placeholder="Contoh: 2108016001" required>
+              </div>
+          </div>
+          <div class="form-group">
+              <label>Kata Sandi <span class="req">*</span></label>
+              <div class="input-box">
+                  <i class="fa-solid fa-key"></i>
+                  <input type="password" name="password" placeholder="••••••••" required>
+              </div>
+          </div>
+          <button type="submit" class="btn-submit">
+              <i class="fa-solid fa-right-to-bracket"></i> Masuk Akun Mahasiswa
+          </button>
+      </form>
+
+        <div class="toggle-link-wrapper">
+          Belum punya akun? <span class="toggle-link" data-form="register">Daftar di sini</span>
+        </div>
+      </div>
+
+      <!-- 2. FORM DAFTAR MAHASISWA -->
+      <div id="sectionMahasiswaRegister" class="hidden">
+        <div class="form-header">
+          <h2>Pendaftaran Akun Mahasiswa</h2>
+          <p>Lengkapi data diri resmi Anda untuk aktivasi akun</p>
+        </div>
+        <form id="formRegister" action="/api/register" method="POST">
+          <div class="form-group">
+            <label>Nama Lengkap <span class="req">*</span></label>
+            <div class="input-box">
+              <i class="fa-solid fa-user"></i>
+              <input name="nama" type="text" placeholder="Sesuai KTM / KTP" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>NIM <span class="req">*</span></label>
+              <div class="input-box">
+                <i class="fa-solid fa-hashtag"></i>
+                <input name="nim" type="text" placeholder="2108016001" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>No. WhatsApp <span class="req">*</span></label>
+              <div class="input-box">
+                <i class="fa-brands fa-whatsapp"></i>
+                <input name="no_whatsapp" type="tel" placeholder="08123456789" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Fakultas <span class="req">*</span></label>
+            <div class="input-box">
+              <i class="fa-solid fa-building-columns"></i>
+              <select name="fakultas" required>
+                <option value="" disabled selected>Pilih Fakultas...</option>
+                <option value="FST">Fakultas Sains dan Teknologi</option>
+                <option value="FITK">Fakultas Ilmu Tarbiyah dan Keguruan</option>
+                <option value="FSH">Fakultas Syari'ah dan Hukum</option>
+                <option value="FEBI">Fakultas Ekonomi dan Bisnis Islam</option>
+                <option value="FDK">Fakultas Dakwah dan Komunikasi</option>
+                <option value="FUSHUPI">Fakultas Ushuluddin dan Humaniora</option>
+                <option value="FISIP">Fakultas Ilmu Sosial dan Ilmu Politik</option>
+                <option value="FK">Fakultas Kedokteran</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Program Studi <span class="req">*</span></label>
+            <div class="input-box">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <input name="prodi" type="text" placeholder="Contoh: Teknologi Informasi" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email UIN / Aktif <span class="req">*</span></label>
+            <div class="input-box">
+              <i class="fa-solid fa-envelope"></i>
+              <input name="email" type="email" placeholder="nama@walisongo.ac.id" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Kata Sandi <span class="req">*</span></label>
+            <div class="input-box">
+              <i class="fa-solid fa-lock"></i>
+              <input name="password" type="password" placeholder="Minimal 6 karakter" minlength="6" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <i class="fa-solid fa-user-plus"></i> Buat Akun Mahasiswa
+          </button>
+        </form>
+
+        <div class="toggle-link-wrapper">
+          Sudah punya akun? <span class="toggle-link" data-form="login">Masuk di sini</span>
+        </div>
+      </div>
+
+      <!-- 3. FORM MASUK ADMIN SATGAS -->
+      <div id="sectionAdminLogin" class="hidden">
+        <div class="form-header">
+          <h2>Masuk Admin Satgas</h2>
+          <p>Otorisasi terbatas bagi Petugas PPKS & Tim Investigasi</p>
+        </div>
+        <form id="formAdmin" action="/api/admin/login" method="POST">
+          <div class="form-group">
+            <label>Email Resmi Admin <span class="req">*</span></label>
+            <div class="input-box">
+              <i class="fa-solid fa-user-shield"></i>
+              <input name="email" type="email" placeholder="admin.satgas@walisongo.ac.id" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Kode Otorisasi / Passcode <span class="req">*</span></label>
+            <div class="input-box">
+              <i class="fa-solid fa-key"></i>
+              <input name="password" type="password" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div class="l-2">
+            <i class="fa-solid fa-triangle-exclamation"></i> Tidak ada pendaftaran untuk Admin. Akses diberikan secara manual oleh Sistem Administrasi Utama.
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fa-solid fa-shield-halved"></i> Masuk Portal Satgas
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD MAHASISWA ================= -->
+  <div class="dashboard-view" id="dashboardMahasiswa">
+    <div class="dashboard-card">
+      <div class="l-3">
+        <div>
+          <h2 class="l-4">Dashboard Mahasiswa</h2>
+          <p class="l-5">Selamat datang kembali, Mahasiswa UIN Walisongo</p>
+        </div>
+        <button class="logout-btn" data-logout><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+      </div>
+      <div class="l-6">
+        <i class="fa-solid fa-circle-check l-7"></i>
+        <h3>Status Akun Aktif</h3>
+        <p class="l-8">Anda berada di dalam portal layanan pengaduan dan pelaporan aman WaliSiaga.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD ADMIN ================= -->
+  <div class="dashboard-view" id="dashboardAdmin">
+    <div class="dashboard-card">
+      <div class="l-3">
+        <div>
+          <h2 class="l-4">Pusat Kendali Admin Satgas</h2>
+          <p class="l-5">Sistem Manajemen & Penanganan Pengaduan Kampus</p>
+        </div>
+        <button class="logout-btn" data-logout><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+      </div>
+      <div class="l-9">
+        <i class="fa-solid fa-user-shield l-7"></i>
+        <h3>Akses Administrator Berhasil</h3>
+        <p class="l-8">Sistem mengonfirmasi identitas Anda sebagai Petugas Satgas PPKS Terverifikasi.</p>
+      </div>
+    </div>
+  </div>
+  </template>
+
+  <!-- ===================== HALAMAN DASHBOARD ===================== -->
+  <template id="view-dashboard" data-title="WaliSiaga - UIN Walisongo Semarang">
+    <!-- Background Gelembung 3D Raksasa -->
+    <div class="bg-bubbles-3d">
+        <div class="bubble-3d bubble-1"></div>
+        <div class="bubble-3d bubble-2"></div>
+        <div class="bubble-3d bubble-3"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="navbar-brand">
+            <div class="logo-box">
+                <img class="d-1" src="/assets/img/logo.png" alt="Logo WaliSiaga">
+            </div>
+            <div class="brand-text">
+                <h1>WaliSiaga</h1>
+                <span>PPKS & ETIK UIN WALISONGO</span>
+            </div>
+        </div>
+        <div class="navbar-menu">
+            <a href="#" class="active">Beranda</a>
+            <a href="#formulir-pengaduan">Formulir Pengaduan</a>
+            <a href="#section-lacak-status">Lacak Status</a>
+            <a href="#section-edukasi">Edukasi & Etik</a>
+            <a href="#section-pusat-bantuan">Pusat Bantuan</a>
+        </div>
+
+        <div class="d-2">
+            <a href="https://wa.me/62895421850701" target="_blank" class="hotline-box d-3">
+                <i class="fa-solid fa-headset d-4"></i>
+                <div>
+                    <span class="d-5">Hotline 24Jam:</span>
+                    <strong class="d-6">0811-2820-999</strong>
+                </div>
+            </a>
+
+            <!-- Dropdown Profil Pengguna (Arin) -->
+            <div class="profile-dropdown-container d-7">
+                <button type="button" id="btn-profile-toggle" class="sso-btn d-8">
+                    <i class="fa-solid fa-user-circle d-9"></i> Arin <i class="fa-solid fa-chevron-down d-10"></i>
+                </button>
+
+                <!-- Menu Dropdown -->
+                <div id="profile-menu-dropdown" class="d-none d-11">
+                    
+                    <!-- Header Profil Ringkas -->
+                    <div class="d-12">
+                        <div class="d-13">
+                            A
+                        </div>
+                        <div>
+                            <strong class="d-14">Asrini Nur Farida (Arin)</strong>
+                            <span class="d-15">NIM: 2101026048</span>
+                            <span class="d-16">Teknologi Informasi - FST</span>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Menu -->
+                    <div class="d-17">
+                        <a class="d-18" href="#" id="menu-laporan-saya">
+                            <i class="fa-solid fa-file-lines d-19"></i> Laporan Saya & Kode Tiket
+                        </a>
+
+                        <a class="d-18" href="#" id="menu-data-diri">
+                            <i class="fa-solid fa-id-card d-19"></i> Data Diri Mahasiswa
+                        </a>
+
+                        <div class="d-20"></div>
+
+                        <a class="d-21" href="#" id="menu-logout">
+                            <i class="fa-solid fa-right-from-bracket d-22"></i> Keluar (Logout)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub-banner -->
+    <div class="sub-banner">
+        <div class="d-23">
+            <span class="badge-aktif">● SATGAS RESMI AKTIF</span>
+            <span class="d-24">Portal Pengawasan Lingkungan Kampus Ramah & Berkeadaban</span>
+        </div>
+        <div class="d-25">
+            <span><i class="fa-solid fa-file-shield d-4"></i> Permendikbudristek 30/2021</span>
+            <span><i class="fa-solid fa-lock d-4"></i> Enkripsi SHA-256</span>
+            <span><i class="fa-solid fa-circle-check d-4"></i> Pendampingan Bebas Biaya</span>
+        </div>
+    </div>
+
+    <!-- Main Hero Section -->
+    <div class="main-container">
+        <div class="hero-content">
+            <div class="tag-satgas">
+                <i class="fa-solid fa-scale-balanced d-26"></i> SATUAN TUGAS PPKS & KOMITE ETIK UIN WALISONGO
+            </div>
+            <h2 class="d-27">
+                Aman dari <span class="d-4">Kekerasan</span>, 
+                Bersih tiap <span class="d-4">Sudut</span>, 
+                Layak sepenuh <span class="d-4">Fasilitas</span>.
+            </h2>            
+            <p>Platform aduan cepat, transparan, dan terenkripsi untuk mewujudkan lingkungan kampus UIN Walisongo yang berkeadaban, bebas kekerasan seksual, bersih, dan layak.</p>
+            
+            <div class="action-buttons">
+                <a href="#formulir-pengaduan" class="btn-primary">Buat Pengaduan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                <!-- Diperbarui agar langsung mengarah ke file PDF pedoman etik -->
+                <a href="/assets/docs/PedomanEtik.pdf" target="_blank" class="btn-secondary">Pelajari Pedoman Etik Kampus <i class="fa-solid fa-file-pdf d-28"></i></a>
+            </div>
+
+            <div class="features-row">
+                <div class="feature-item">
+                    <i class="fa-solid fa-user-secret"></i>
+                    <div>
+                        <strong>Mode Anonim</strong>
+                        Identitas terlindungi
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <strong>Respons Cepat</strong>
+                        Triage darurat 24/7
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <div>
+                        <strong>Tim Pendamping</strong>
+                        Konselor psikologis
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image-container">
+            <div class="image-top-badges">
+                <span class="badge-location">● Kampus III Prof. Dr. Hamka</span>
+                <span class="badge-zona">Zona Integritas Bebas Korupsi & Kekerasan</span>
+            </div>
+            <div class="card-image-box">
+                <img src="/assets/img/rektorat.jpeg" class="campus-img">
+                
+                <div class="floating-stats">
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <p>KERAHASIAAN TERJAMIN<br><span class="d-29">Anonim / Terbuka</span></p>
+                    </div>
+                    <div class="d-30"></div>
+                    <div class="stat-box">
+                        <h3>&lt; 24 Jam</h3>
+                        <p>RATA-RATA RESPON<br><span class="d-29">Verifikasi Berkas</span></p>
+                    </div>
+                    <div class="d-30"></div>
+                    <div class="stat-box">
+                        <h3>24/7</h3>
+                        <p>SATGAS & POS SATPAM<br><span class="d-29">Unit Cepat Tanggap</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 Pilar Section -->
+    <div class="pilar-section">
+        <div class="pilar-header">
+            <div>
+                <div class="pilar-tag">● PONDASI PERLINDUNGAN & KETERTIBAN</div>
+                <h2>4 Pilar Perlindungan WaliSiaga</h2>
+            </div>
+            <div class="pilar-subtext">
+                Komitmen penuh UIN Walisongo dalam menghadirkan ruang akademik bermartabat, adil, serta berlandaskan regulasi resmi Kementerian dan Statuta Universitas.
+            </div>
+        </div>
+
+        <div class="pilar-grid">
+            <div class="pilar-card">
+                <div>
+                    <div class="icon-box d-31"><i class="fa-solid fa-laptop"></i></div>
+                    <div class="pilar-no">PILAR 01</div>
+                    <h3>Mudah Diakses</h3>
+                    <p>Lapor kejadian kapan saja via web SSO mahasiswa/dosen atau gunakan mode pelaporan anonim tanpa hambatan birokrasi berbelit.</p>
+                </div>
+                <div class="pilar-footer-tag"><i class="fa-solid fa-circle-check"></i> Portal Terintegrasi SSO</div>
+            </div>
+
+            <div class="pilar-card">
+                <div>
+                    <div class="icon-box d-32"><i class="fa-solid fa-lock"></i></div>
+                    <div class="pilar-no">PILAR 02</div>
+                    <h3>Terjamin Kerahasiannya</h3>
+                    <p>Enkripsi End-to-End sesuai standar ketat Permendikbudristek No. 30/2021. Data pribadi dan identitas saksi tidak akan bocor ke publik.</p>
+                </div>
+                <div class="pilar-footer-tag"><i class="fa-solid fa-shield-halved"></i> Zero-Leak Protocol</div>
+            </div>
+
+            <div class="pilar-card">
+                <div>
+                    <div class="icon-box d-33"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="pilar-no">PILAR 03</div>
+                    <h3>Transparan & Terpantau</h3>
+                    <p>Pantau perkembangan status investigasi secara real-time dengan kode tiket unik. Anda tahu persis fase verifikasi yang sedang berjalan.</p>
+                </div>
+                <div class="pilar-footer-tag"><i class="fa-solid fa-magnifying-glass"></i> Pelacakan Kode Tiket</div>
+            </div>
+
+            <div class="pilar-card">
+                <div>
+                    <div class="icon-box d-34"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <div class="pilar-no">PILAR 04</div>
+                    <h3>Berbasis Perlindungan Korban</h3>
+                    <p>Dukungan Psychological First Aid (PFA), pemulihan trauma, serta advokasi hukum cuma-cuma oleh LKBH Fakultas Syari'ah & Hukum.</p>
+                </div>
+                <div class="pilar-footer-tag"><i class="fa-solid fa-scale-balanced"></i> PFA & Bantuan Hukum Bebas Biaya</div>
+            </div>
+        </div>
+
+        <div class="bottom-grid">
+            <div class="lacak-card">
+                <div class="lacak-title">
+                    <i class="fa-solid fa-magnifying-glass d-26"></i>
+                    <span>Lacak Cepat Status Aduan Anda</span>
+                </div>
+                <p>Masukkan Nomor Tiket Pengaduan (contoh: <strong>WS-2025-089</strong>) yang telah Anda terima saat submit formulir.</p>
+                
+                <div class="search-box">
+                    <input type="text" id="input-kode-tiket-bawah" value="WS-2025-089" placeholder="Ketik nomor tiket...">
+                    <button type="button" id="btn-lacak-tiket-bawah" class="btn-primary d-35">
+                        <i class="fa-solid fa-magnifying-glass"></i> Periksa
+                    </button>
+                </div>
+                <!-- Posisikan span error di luar search-box -->
+                <span class="d-36" id="pesan-error-tiket-bawah"><i class="fa-solid fa-circle-exclamation"></i> Silakan masukkan Kode Tiket Pelacakan terlebih dahulu!</span>
+
+                <div class="ticket-result-box">
+                    <div class="ticket-header">
+                        <span class="d-37">Tiket #WS-2025-089</span>
+                        <span class="badge-tahap">● Tahap Penelaahan Kasus</span>
+                    </div>
+                    <h4>Pelecehan Verbal di Koridor Lantai 3 Kampus II</h4>
+                    <div class="ticket-footer">
+                        <span>Diserahkan: 14 Mei 2025</span>
+                        <span class="d-38">Tindak lanjut tim konselor dijadwalkan</span>
+                    </div>
+                </div>
+
+                <div class="d-39">
+                    <i class="fa-solid fa-lock"></i> Hanya pemilik tiket dengan PIN rahasia yang dapat mengakses rincian berita acara.
+                </div>
+            </div>
+
+            <div class="alur-card">
+                <div>
+                    <div class="alur-tag">ALUR PERLINDUNGAN TERPADU</div>
+                    <h3>Bagaimana Satgas WaliSiaga Memproses Laporan Anda?</h3>
+                    <p class="d-40">
+                        Setiap aduan diperlakukan secara adil, obyektif, menjunjung praduga tak bersalah, dan mengutamakan keselamatan pemohon.
+                    </p>
+
+                    <div class="steps-grid">
+                        <div class="step-box">
+                            <div class="step-number">1</div>
+                            <h5>Pengajuan Laporan</h5>
+                            <p>Formulir online terisi, dokumen bukti dienkripsi, tiket diterbitkan.</p>
+                        </div>
+                        <div class="step-box">
+                            <div class="step-number">2</div>
+                            <h5>Verifikasi & Triage</h5>
+                            <p>Tim PPKS mengevaluasi urgensi keselamatan fisik & psikis korban.</p>
+                        </div>
+                        <div class="step-box">
+                            <div class="step-number">3</div>
+                            <h5>Pendampingan Korban</h5>
+                            <p>Konseling PFA, ruang aman, serta asistensi tim hukum LKBH.</p>
+                        </div>
+                        <div class="step-box">
+                            <div class="step-number">4</div>
+                            <h5>Rekomendasi Rektor</h5>
+                            <p>Sanksi etik, perlindungan akademik, pemulihan nama baik seutuhnya.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alur-footer">
+                    <div><i class="fa-solid fa-shield"></i> Penyelesaian kasus diawasi langsung oleh Dewan Pembina Etik UIN Walisongo</div>
+                    <a href="#formulir-pengaduan" class="link-pengaduan">Isi formulir pengaduan ➔</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Banner -->
+    <div class="emergency-banner-section">
+        <div class="emergency-card">
+            <div class="emergency-left">
+                <span class="badge-siaga">● SIAGA REAKSI CEPAT 24 JAM</span>
+                <h2>Sedang Berada Dalam Situasi Bahaya atau Membutuhkan Evakuasi Segera?</h2>
+                <p>Jangan tunda. Tim Satuan Pengamanan (Satpam) Induk dan Satgas Reaksi Cepat PPKS UIN Walisongo bersiaga 24 jam nonstop untuk intervensi langsung di area kampus I, II, dan III.</p>
+                
+                <div class="emergency-features">
+                    <span><i class="fa-solid fa-circle-check"></i> Panggilan Bebas Pulsa Kampus</span>
+                    <span><i class="fa-solid fa-clock"></i> Waktu Respon Lapangan &lt;10 Menit</span>
+                    <span><i class="fa-solid fa-truck-medical"></i> Ambulans & Klinik UIN Siaga</span>
+                </div>
+            </div>
+
+            <div class="emergency-right">
+                <div class="contact-box-item">
+                    <div class="d-41">
+                        <div class="icon-contact"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>
+                            <span class="d-42">POS KOMANDO INDUK SATPAM</span>
+                            <strong class="d-43">0895-4218-50701</strong>
+                            <span class="d-44">Gerbang Utama Kampus III Ngaliyan</span>
+                        </div>
+                    </div>
+                    <a href="tel:62895421850701" class="btn-hubungi d-45">
+                        <i class="fa-solid fa-phone"></i> Hubungi
+                    </a>
+                </div>
+
+                <div class="contact-box-item">
+                    <div class="d-41">
+                        <div class="icon-contact d-46"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div>
+                            <span class="d-42">HOTLINE SATGAS PPKS (WHATSAPP & VOICE)</span>
+                            <strong class="d-43">0895-4218-50701</strong>
+                            <span class="d-44">Layanan Psikologis & Ruang Aman</span>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/62895421850701?text=Halo%20Satgas%20WaliSiaga,%20saya%20ingin%20berkonsultasi/melaporkan..." target="_blank" class="btn-kirim-pesan d-45">
+                        <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori Section -->
+    <div class="kategori-section">
+        <div class="kategori-header">
+            <span class="kategori-tag">DIREKTORI TERSTRUKTUR</span>
+            <h2>Kategori Aduan & Pos Keamanan Lingkungan</h2>
+            <p>WaliSiaga menaungi pelaporan komprehensif mulai dari kekerasan berbasis gender hingga fasilitas rusak yang membahayakan warga kampus.</p>
+        </div>
+
+        <div class="kategori-grid">
+            <div class="kategori-card">
+                <div>
+                    <div class="kategori-badge-top">
+                        <span class="icon-kat d-34"><i class="fa-solid fa-circle-exclamation"></i></span>
+                        <span class="tag-label">Prioritas Utama</span>
+                    </div>
+                    <h3>Pencegahan Kekerasan Seksual (PPKS)</h3>
+                    <p>Mencakup pelecehan verbal (catcalling), fisik, non-fisik, pemerasaan daring (revenge porn), dan penyalahgunaan wewenang akademik.</p>
+                </div>
+                <div class="kategori-table-info">
+                    <div class="row-info">
+                        <span>Tim Penanganan:</span>
+                        <strong>Satgas PPKS UIN</strong>
+                    </div>
+                    <div class="row-info">
+                        <span>Regulasi:</span>
+                        <span class="d-38">Permendikbud 30/2021</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kategori-card">
+                <div>
+                    <div class="kategori-badge-top">
+                        <span class="icon-kat d-47"><i class="fa-solid fa-users"></i></span>
+                        <span class="tag-label">Kode Etik</span>
+                    </div>
+                    <h3>Perundungan & Pelanggaran Etik</h3>
+                    <p>Tindakan bullying di ormawa/kelas, diskriminasi SARA, intimidasi sesama civitas akademika, dan pungutan liar tanpa izin resmi.</p>
+                </div>
+                <div class="kategori-table-info">
+                    <div class="row-info">
+                        <span>Tim Penanganan:</span>
+                        <strong>Dewan Kehormatan Etik</strong>
+                    </div>
+                    <div class="row-info">
+                        <span>Regulasi:</span>
+                        <span class="d-38">SK Rektor No. 18/2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kategori-card">
+                <div>
+                    <div class="kategori-badge-top">
+                        <span class="icon-kat d-33"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                        <span class="tag-label">Fasilitas & Lingkungan</span>
+                    </div>
+                    <h3>Kebersihan & Kelayakan Fisik</h3>
+                    <p>Pencahayaan jalan gelap, sanitasi toilet tidak layak, sampah menumpuk, jalan rusak berbahaya, atau kerusakan infrastruktur gedung.</p>
+                </div>
+                <div class="kategori-table-info">
+                    <div class="row-info">
+                        <span>Tim Penanganan:</span>
+                        <strong class="d-48">Bagian Umum & RT Kampus</strong>
+                    </div>
+                    <div class="row-info">
+                        <span>SLA Perbaikan:</span>
+                        <span class="d-38">Maksimal 3 x 24 Jam</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pos-section">
+            <div class="table-card">
+                <div class="table-header-top">
+                    <h3><i class="fa-solid fa-table-list"></i> Daftar Pos Keamanan Fisik & Ruang Konseling Terdekat</h3>
+                    <span class="update-tag">Diperbarui: Setiap Pergantian Shift</span>
+                </div>
+
+                <table class="pos-table">
+                    <thead>
+                        <tr>
+                            <th>LOKASI KAMPUS</th>
+                            <th>NAMA TITIK LAYANAN</th>
+                            <th>JENIS UNIT</th>
+                            <th>JAM OPERASIONAL</th>
+                            <th class="d-48">KONTAK CEPAT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="lokasi-bold">Kampus III (Pusat)</td>
+                            <td>Posko Induk Keamanan Gerbang Utama</td>
+                            <td><span class="badge-unit satpam">Pos Satpam Fisik</span></td>
+                            <td>24 Jam / 7 Hari</td>
+                            <td class="kontak-text">Ext. 101 / Posko 3</td>
+                        </tr>
+                        <tr>
+                            <td class="lokasi-bold">Kampus III (IsDB)</td>
+                            <td>Ruang Konseling & Ruang Aman PPKS Lantai 2</td>
+                            <td><span class="badge-unit konseling">Ruang Mediasi Psikologis</span></td>
+                            <td>Senin - Jumat (08.00 - 16.00 WIB)</td>
+                            <td class="kontak-text">0895-4218-50701</td>
+                        </tr>
+                        <tr>
+                            <td class="lokasi-bold">Kampus II</td>
+                            <td>Pos Keamanan Fakultas Syari'ah & Hukum (LKBH)</td>
+                            <td><span class="badge-unit hukum">Bantuan Advokasi Hukum</span></td>
+                            <td>Senin - Jumat (08.30 - 15.30 WIB)</td>
+                            <td class="kontak-text">Ext. 204 (LKBH)</td>
+                        </tr>
+                        <tr>
+                            <td class="lokasi-bold">Kampus I (Tambakaji)</td>
+                            <td>Pos Jaga Gerbang Pascasarjana & Ma'had</td>
+                            <td><span class="badge-unit satpam">Pos Satpam Fisik</span></td>
+                            <td>24 Jam / 7 Hari</td>
+                            <td class="kontak-text">Ext. 302</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cta-card">
+                <div class="cta-text">
+                    <h3>Suara Anda Mengubah Kampus Menjadi Lebih Baik</h3>
+                    <p>Jangan ragu melaporkan apapun yang Anda lihat atau alami. Di UIN Walisongo Semarang, perlindungan pelapor dijamin secara hukum dan moral.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#formulir-pengaduan" class="btn-mulai-pengaduan">Mulai Pengaduan</a>
+                    <a href="#section-pusat-bantuan" class="btn-faq d-49">Tanya Jawab (FAQ)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UTAMA CONTAINER FORMULIR -->
+    <div class="formulir-section" id="formulir-pengaduan">
+        
+        <!-- BUNGKUS TAHAP 1 -->
+        <div id="section-tahap1">
+            <div class="form-header-top">
+                <div>
+                    <span class="badge-enkripsi"><i class="fa-solid fa-lock"></i> Sistem Pelaporan Berenkripsi End-to-End</span>
+                    <h2>Formulir Pengaduan Insiden Kampus</h2>
+                    <p>Laporkan kejadian kekerasan seksual, perundungan, pelanggaran kode etik, maupun kedaruratan fasilitas kampus UIN Walisongo secara transparan atau anonim.</p>
+                </div>
+                <div class="status-sistem">
+                    ● Status Sistem Satgas: <strong class="d-26">Siaga Aktif 24 Jam</strong>
+                </div>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-item active">
+                    <div class="step-num">1</div>
+                    <div class="step-info">
+                        <span>TAHAP 1 • AKTIF</span>
+                        <strong>Detail & Data Insiden</strong>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div class="step-info">
+                        <span>TAHAP 2</span>
+                        <strong>Unggah Bukti & Analisis AI</strong>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div class="step-info">
+                        <span>TAHAP 3</span>
+                        <strong>Verifikasi & Kirim</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Utama Formulir (Kiri & Kanan) -->
+            <div class="form-body-grid">
+                
+                <!-- SISI KIRI -->
+                <div class="form-main-card">
+                    <div class="form-box-group">
+                        <div class="box-title">
+                            <i class="fa-solid fa-id-card"></i> Modalitas Identitas Pelapor
+                        </div>
+
+                        <div class="modalitas-grid">
+                            <!-- Kartu Kiri (SSO) -->
+                            <div class="modalitas-card selected" id="card-sso">
+                                <div class="modalitas-header">
+                                    <span><i class="fa-solid fa-shield-halved d-4"></i> SSO Mahasiswa Terverifikasi</span>
+                                    <!-- Beri ID atau kelas biar bisa dikontrol JS -->
+                                    <i class="fa-solid fa-circle-check d-26" id="icon-check-sso"></i>
+                                </div>
+                                <p>Terhubung ke Data Akademik SIAP UIN Walisongo. Penanganan laporan prioritas resmi.</p>
+                            </div>
+
+                            <!-- Kartu Kanan (Anonim) -->
+                            <div class="modalitas-card" id="card-anonim">
+                                <div class="modalitas-header">
+                                    <span><i class="fa-solid fa-user-ninja"></i> Lapor Anonim / Rahasia Penuh</span>
+                                    <!-- Tambahkan ikon centang yang awalnya disembunyikan pakai d-none -->
+                                    <i class="fa-solid fa-circle-check d-none d-26" id="icon-check-anonim"></i>
+                                </div>
+                                <p>Nama, surel, dan NIM disamarkan secara kriptografis demi keselamatan dan privasi saksi/korban.</p>
+                            </div>
+                        </div>
+
+                        <div class="input-row-2">
+                            <div class="form-group-item">
+                                <label>Nama Lengkap Mahasiswa</label>
+                                <div class="input-with-lock">
+                                    <input type="text" class="input-style" value="Ahmad Faiz Al-Faruqi" readonly>
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <span class="input-subtext">Autofill otomatis dari Central SSO</span>
+                            </div>
+
+                            <div class="form-group-item">
+                                <label>Nomor Induk Mahasiswa (NIM)</label>
+                                <div class="input-with-lock">
+                                    <input type="text" class="input-style" value="2101026048" readonly>
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <span class="input-subtext">Fakultas Syari'ah & Hukum (Terverifikasi)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-box-group">
+                        <div class="box-title">
+                            <i class="fa-solid fa-sitemap"></i> Kategori & Tempat Kejadian Perkara
+                        </div>
+
+                        <label class="d-50">Pilih Kategori Pelaporan *</label>
+                        
+                        <div class="kategori-radio-grid">
+                            <div class="radio-card-item selected">
+                                <input type="radio" name="kat_pilih" checked>
+                                <div class="radio-info">
+                                    <strong class="d-26">● Pelecehan Seksual (PPKS Prioritas)</strong>
+                                    <span>Kekerasan verbal, fisik, xiber di kampus</span>
+                                </div>
+                            </div>
+
+                            <div class="radio-card-item">
+                                <input type="radio" name="kat_pilih">
+                                <div class="radio-info">
+                                    <strong>● Kekerasan Fisik & Bullying</strong>
+                                    <span>Intimidasi, pemalakan, pemukulan</span>
+                                </div>
+                            </div>
+
+                            <div class="radio-card-item">
+                                <input type="radio" name="kat_pilih">
+                                <div class="radio-info">
+                                    <strong>● Kerusakan Fasilitas / Bahaya Listrik</strong>
+                                    <span>Lampu jalan padam, plafon rubuh, lift rusak</span>
+                                </div>
+                            </div>
+
+                            <div class="radio-card-item">
+                                <input type="radio" name="kat_pilih">
+                                <div class="radio-info">
+                                    <strong>● Kebersihan & Sanitasi Kampus</strong>
+                                    <span>Toilet rusak, pencemaran limbah, sampah liar</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-row-2">
+                            <div class="form-group-item">
+                                <label>Pilihan Zona Kampus UIN *</label>
+                                <select id="select-zona-kampus" class="input-style d-51">
+                                    <option value="kampus3">Kampus 3 UIN Walisongo (Tambakaji, Ngaliyan)</option>
+                                    <option value="kampus2">Kampus 2 UIN Walisongo</option>
+                                    <option value="kampus1">Kampus 1 UIN Walisongo</option>
+                                    <option value="lainnya">Lainnya (Luar Kampus / Lokasi Spesifik)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group-item" id="container-gedung-spesifik">
+                                <label>Gedung / Fakultas Spesifik *</label>
+                                <select class="input-style d-51" name="gedung" required>
+                                    <option value="" disabled selected>Pilih Gedung / Fakultas</option>
+                                    <option value="FITK">Gedung B Fakultas Ilmu Tarbiyah dan Keguruan (FITK)</option>
+                                    <option value="IsDB">Gedung IsDB (FST / FEBI)</option>
+                                    <option value="Rektorat-Perpus">Rektorat / Perpustakaan Pusat</option>
+                                    <option value="FSH">Gedung Fakultas Syariah dan Hukum (FSH)</option>
+                                    <option value="FDK">Gedung Fakultas Dakwah dan Komunikasi (FDK)</option>
+                                    <option value="FUA">Gedung Fakultas Ushuluddin dan Adab (FUA)</option>
+                                    <option value="FISIP">Gedung Fakultas Ilmu Sosial dan Ilmu Politik (FISIP)</option>
+                                    <option value="FPK">Gedung Fakultas Psikologi dan Kesehatan (FPK)</option>
+                                    <option value="Lab-Terpadu">Laboratorium Terpadu</option>
+                                    <option value="GSG-Auditorium">GSG / Auditorium Kampus</option>
+                                    <option value="Mahad">Asrama / Ma'had Al-Jami'ah</option>
+                                </select>
+                            </div>
+                        </div>
+
+<!-- Input Manual Lokasi (Awalnya tersembunyi dengan class d-none) -->
+<div class="form-group-item d-none d-52" id="container-lokasi-manual">
+    <label>Masukkan Lokasi Detail / Spesifik *</label>
+    <input type="text" id="input-lokasi-manual" class="input-style d-51" placeholder="Contoh: Lapangan Sepak Bola Kampus 3, Depan Gerbang Utama, Jalan Prof. Hamka...">
+</div>
+
+                        <div class="input-row-2">
+                            <div class="form-group-item">
+                                <label>Tanggal Perkiraan Insiden *</label>
+                                <input type="date" class="input-style d-51" value="2025-05-18">
+                            </div>
+
+                            <div class="form-group-item">
+                                <label>Waktu / Jam Kejadian *</label>
+                                <input type="time" class="input-style d-51" value="14:30">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KOTAK KRONOLOGI & PFA -->
+                    <div class="form-box-group">
+                        <div class="box-title d-53">
+                            <span class="d-54">
+                                <i class="fa-solid fa-pen-to-square"></i> Kronologi Kejadian Terperinci *
+                            </span>
+                            <span class="d-55">Kerahasiaan data terjamin</span>
+                        </div>
+                        
+                        <p class="d-56">
+                            Jelaskan urutan peristiwa secara faktual: siapa yang terlibat, kata-kata atau tindakan yang dilakukan, serta kondisi lingkungan sekitar saat kejadian.
+                        </p>
+
+                        <textarea id="kronologi-text" class="textarea-style" placeholder="Ceritakan kronologi kejadian..."></textarea>
+
+                        <div class="kronologi-footer-info">
+                            <div>
+                                <span id="badge-word-count" class="badge-counter status-invalid">
+                                    <i id="icon-word-count" class="fa-solid fa-circle-xmark"></i> 
+                                    <span id="text-word-count">0 kata | 0 karakter (min. 20 kata / 100 karakter)</span>
+                                </span>
+                            </div>
+                            <span class="d-57">Data kronologi terenkripsi SHA-256</span>
+                        </div>
+
+                        <!-- Checkbox PFA -->
+                        <div class="pfa-checkbox-box">
+                            <input type="checkbox" id="pfa-check" >
+                            <div class="pfa-info">
+                                <label class="d-58" for="pfa-check">
+                                    <strong>Saya membutuhkan pendampingan Psychological First Aid (PFA) & Konseling Segera</strong>
+                                </label>
+                                <p>Tim konselor profesional UIN Walisongo akan menghubungi Anda secara rahasia dan aman dalam kurun waktu 1x24 jam.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SISI KANAN (Sticky Sidebar Tahap 1) -->
+                <div class="form-sidebar-right">
+                    <div class="jaminan-card">
+                        <h4><i class="fa-solid fa-scale-balanced d-26"></i> Jaminan Perlindungan Hukum</h4>
+                        <p>Setiap laporan diproteksi oleh <strong>SK Rektor UIN Walisongo No. 18/2022</strong> dan <strong>Permendikbudristek No. 30/2021</strong>.</p>
+                        
+                        <div class="jaminan-list">
+                            <div class="jaminan-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Bebas dari ancaman drop out, intimidasi nilai, & pembalasan</span>
+                            </div>
+                            <div class="jaminan-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Dukungan pendampingan hukum pro-bono LKBH Fakultas Syari'ah</span>
+                            </div>
+                            <div class="jaminan-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Hak privasi data pribadi terjaga tanpa pengungkapan publik</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-sidebar-group">
+                        <button type="button" id="btn-lanjut-side" class="btn-lanjut-tahap2" disabled>
+                            Lanjut ke Tahap 2: Unggah Bukti <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button type="button" class="btn-draf">
+                            <i class="fa-solid fa-bookmark"></i> Simpan Draf Laporan
+                        </button>
+                        <span class="d-59">
+                            Draf tersimpan di perangkat Anda selama 7 hari tanpa terpublikasi.
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BUNGKUS TAHAP 2 (Disembunyikan dengan d-none secara default) -->
+        <div id="section-tahap2" class="d-none">
+            <div class="form-header-top">
+                <div>
+                    <span class="badge-enkripsi"><i class="fa-solid fa-lock"></i> Sistem Pelaporan Berenkripsi End-to-End</span>
+                    <h2>Formulir Pengaduan Insiden Kampus</h2>
+                    <p>Laporkan kejadian kekerasan seksual, perundungan, pelanggaran kode etik, maupun kedaruratan fasilitas kampus UIN Walisongo secara transparan atau anonim.</p>
+                </div>
+                <div class="status-sistem">
+                    ● Status Sistem Satgas: <strong class="d-26">Siaga Aktif 24 Jam</strong>
+                </div>
+            </div>
+
+            <!-- Progress Steps Tahap 2 -->
+            <div class="steps-container">
+                <div class="step-item completed">
+                    <div class="step-num"><i class="fa-solid fa-check"></i></div>
+                    <div class="step-info">
+                        <span>TAHAP 1 • SELESAI</span>
+                        <strong>Detail & Data Insiden</strong>
+                    </div>
+                </div>
+                <div class="step-item active">
+                    <div class="step-num">2</div>
+                    <div class="step-info">
+                        <span>AKTIF • Tahap 2</span>
+                        <strong>Unggah Bukti & Analisis AI</strong>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div class="step-info">
+                        <span>TAHAP 3</span>
+                        <strong>Verifikasi & Kirim</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-body-grid">
+                <!-- SISI KIRI -->
+                <div class="form-main-card">
+                    <!-- Banner Sensor Wajah Otomatis (AI Privacy Guard) -->
+                    <div class="form-box-group ai-guard-box">
+                        <div class="ai-guard-left">
+                            <div class="ai-icon-circle">
+                                <i class="fa-solid fa-eye-slash"></i>
+                            </div>
+                            <div>
+                                <h4>
+                                    Sensor Wajah Otomatis (AI Privacy Guard) 
+                                    <span class="badge-sistem-aktif">Sistem Aktif</span>
+                                </h4>
+                                <p>Fitur kecerdasan buatan terapan UIN Walisongo mendeteksi dan mengaburkan wajah korban serta saksi pada foto/video secara otomatis.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="switch-label">
+                                <input type="checkbox" checked class="ai-checkbox"> ON
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Area Unggah Berkas -->
+                    <div class="form-box-group">
+                        <div class="dropzone-top-head">
+                            <span class="box-title"><i class="fa-solid fa-cloud-arrow-up"></i> Area Unggah Berkas & Dokumen Bukti</span>
+                            <span class="badge-max-size">Maks 25 MB/berkas</span>
+                        </div>
+                        <p class="dropzone-desc">Sertakan berkas orisinal tanpa modifikasi untuk menjaga integritas pembuktian digital.</p>
+
+                        <!-- Input File Tersembunyi -->
+                        <input class="d-60" type="file" id="file-uploader" multiple accept="image/*,.pdf,audio/*,video/*">
+
+                        <div class="dropzone-area" id="dropzone-trigger">
+                            <div class="dropzone-icon-box">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <h4>Tarik & Lepaskan Berkas di Sini</h4>
+                            <p>Mendukung format gambar (JPG, PNG), dokumen (PDF), rekaman audio (MP3, M4A), serta video rekaman layar (MP4).</p>
+                            <button type="button" class="btn-primary btn-pilih-file" id="btn-browse-file">
+                                <i class="fa-solid fa-folder-open"></i> Pilih Berkas dari Komputer / Perangkat
+                            </button>
+                        </div>
+
+                        <!-- Daftar Berkas Terunggah -->
+                        <div class="uploaded-files-container">
+                            <div class="uploaded-header-row">
+                                <span><i class="fa-solid fa-circle-check d-26"></i> Daftar Berkas Terunggah (<span id="file-count">0</span> Berkas Terlampir)</span>
+                                <span class="sha-subtext">Semua berkas terverifikasi SHA-256</span>
+                            </div>
+
+                            <!-- Tempat Daftar File Dinamis Ditambahkan via JS -->
+                            <div id="file-list-wrapper"></div>
+                        </div>
+                    </div>
+
+                    <!-- Keterangan Tambahan Bukti -->
+                    <div class="form-box-group">
+                        <div class="box-title"><i class="fa-solid fa-comment-dots"></i> Keterangan / Konteks Tambahan Bukti</div>
+                        <p class="section-desc">Jelaskan kronologi kemunculan bukti, keterkaitan antara saksi, atau tanggal rekaman agar mempermudah tim pemeriksa.</p>
+                        <textarea id="bukti-keterangan-input" class="textarea-style" placeholder="Contoh: Bukti chat pada lampiran kedua diambil dari grup WhatsApp organisasi mahasiswa pada tanggal 12 Oktober pukul 19.30 WIB..."></textarea>
+                        
+                        <div class="pfa-checkbox-box">
+                            <input type="checkbox" id="no-evidence-check">
+                            <div class="pfa-info">
+                                <label for="no-evidence-check" class="no-evidence-label">
+                                    <strong>Saya tidak memiliki bukti dokumentasi langsung saat ini.</strong>
+                                </label>
+                                <p>Laporan Anda tetap akan diproses penuh melalui prosedur investigasi faktual, observasi lapangan, serta pemanggilan saksi-saksi oleh Satgas PPKS UIN Walisongo tanpa diskriminasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SISI KANAN (Sidebar Tahap 2) -->
+                <div class="form-sidebar-right">
+                    <!-- 1. Kartu Keamanan & Kerahasiaan Berkas di Atas -->
+                    <div class="jaminan-card sidebar-card-pad">
+                        <h4><i class="fa-solid fa-shield-halved d-26"></i> Keamanan & Kerahasiaan Berkas</h4>
+                        <p class="sidebar-p-desc">Semua dokumen yang diunggah disimpan pada peladen terisolasi milik UIN Walisongo dengan enkripsi tingkat militer (AES-256). Akses berkas dibatasi ketat.</p>
+                        <span class="sidebar-lock-badge"><i class="fa-solid fa-lock"></i> Tunduk pada SK Rektor No. 18 Tahun 2022</span>
+                    </div>
+
+                    <!-- 2. Kartu Kriteria Bukti Pendukung di Tengah -->
+                    <div class="jaminan-card sidebar-card-pad">
+                        <h4><i class="fa-solid fa-list-check d-26"></i> Kriteria Bukti Pendukung</h4>
+                        <div class="jaminan-list sidebar-list-custom">
+                            <div class="jaminan-item"><i class="fa-solid fa-circle-check"></i><span><strong>Tangkapan Layar Digital:</strong> Obrolan WA, direct message, surel.</span></div>
+                            <div class="jaminan-item"><i class="fa-solid fa-circle-check"></i><span><strong>Audio & Visual:</strong> Rekaman percakapan intimidasi atau CCTV.</span></div>
+                            <div class="jaminan-item"><i class="fa-solid fa-circle-check"></i><span><strong>Foto Fisik:</strong> Kondisi ruangan atau properti rusak.</span></div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Kumpulan Tombol di Urutan Paling Bawah -->
+                    <div class="action-sidebar-group d-61">
+                        <!-- Tombol Lanjut Tahap 3 -->
+                        <button type="button" id="btn-lanjut-tahap3" class="btn-lanjut-tahap3" disabled>
+                            Lanjut ke Tahap 3: Verifikasi & Kirim <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <!-- Tombol Simpan Draf -->
+                        <button type="button" class="btn-draf">
+                            <i class="fa-solid fa-bookmark"></i> Simpan Draf Sementara
+                        </button>
+
+                        <!-- Tombol Kembali ke Tahap 1 -->
+                        <button type="button" id="btn-kembali-tahap1" class="btn-draf btn-back-link d-62">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke Tahap 1: Detail Insiden
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUNGKUS TAHAP 3 (Disembunyikan dengan d-none secara default) -->
+        <div id="section-tahap3" class="d-none">
+            <div class="form-header-top">
+                <div>
+                    <span class="badge-enkripsi"><i class="fa-solid fa-lock"></i> Sistem Pelaporan Berenkripsi End-to-End</span>
+                    <h2>Formulir Pengaduan Insiden Kampus</h2>
+                    <p>Periksa kembali seluruh data laporan Anda sebelum diserahkan secara resmi kepada Tim Satgas PPKS & Komite Etik UIN Walisongo.</p>
+                </div>
+                <div class="status-sistem">
+                    ● Status Sistem Satgas: <strong class="d-26">Siaga Aktif 24 Jam</strong>
+                </div>
+            </div>
+
+            <!-- Progress Steps Tahap 3 -->
+            <div class="steps-container">
+                <div class="step-item completed">
+                    <div class="step-num"><i class="fa-solid fa-check"></i></div>
+                    <div class="step-info">
+                        <span>TAHAP 1 • SELESAI</span>
+                        <strong>Detail & Data Insiden</strong>
+                    </div>
+                </div>
+                <div class="step-item completed">
+                    <div class="step-num"><i class="fa-solid fa-check"></i></div>
+                    <div class="step-info">
+                        <span>TAHAP 2 • SELESAI</span>
+                        <strong>Unggah Bukti & AI</strong>
+                    </div>
+                </div>
+                <div class="step-item active">
+                    <div class="step-num">3</div>
+                    <div class="step-info">
+                        <span>AKTIF • Tahap 3</span>
+                        <strong>Verifikasi & Kirim</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-body-grid">
+                <!-- SISI KIRI -->
+                <div class="form-main-card">
+                    
+                    <!-- Kotak Ringkasan 1: Modalitas & Profil Pelapor -->
+                    <div class="form-box-group">
+                        <div class="preview-header-row">
+                            <div class="box-title d-63"><i class="fa-solid fa-id-card"></i> 1. Modalitas & Profil Pelapor</div>
+                            <button type="button" class="badge-edit-btn" id="btn-edit-tahap1"><i class="fa-solid fa-pen"></i> Ubah Data (Tahap 1)</button>
+                        </div>
+                        <p class="d-64">Data akun resmi terotentikasi portal SSO Kampus UIN Walisongo.</p>
+
+                        <div class="input-row-2">
+                            <div class="preview-box-card d-63">
+                                <span class="d-65">STATUS MODALITAS PELAPORAN:</span>
+                                <strong class="d-66"><i class="fa-solid fa-circle-check"></i> Terverifikasi SSO</strong>
+                                <span class="d-67">(Identitas Dilindungi)</span>
+                            </div>
+                            <div class="preview-box-card d-63">
+                                <span class="d-65">NAMA LENGKAP & NIM:</span>
+                                <strong class="d-68">Ahmad Faiz Al-Faruqi</strong>
+                                <span class="d-69">NIM: 2101026048 – Fak. Syari'ah & Hukum</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Ringkasan 2: Rincian Perkara & Kronologi -->
+                    <div class="form-box-group">
+                        <div class="preview-header-row">
+                            <div class="box-title d-63"><i class="fa-solid fa-triangle-exclamation"></i> 2. Rincian Perkara & Kronologi Kejadian</div>
+                            <button type="button" class="badge-edit-btn" id="btn-edit-tahap1-alt"><i class="fa-solid fa-pen"></i> Ubah Data (Tahap 1)</button>
+                        </div>
+                        <p class="d-64">Deskripsi peristiwa yang dilaporkan kepada Satuan Tugas.</p>
+
+                        <div class="input-row-2">
+                            <div class="preview-box-card d-63">
+                                <span class="d-65">KLASIFIKASI LAPORAN:</span>
+                                <span class="badge-unit d-70"><i class="fa-solid fa-flag"></i> Pelecehan Seksual (PPKS Prioritas)</span>
+                            </div>
+                            <div class="preview-box-card d-63">
+                                <span class="d-65">TEMPAT & WAKTU KEJADIAN:</span>
+                                <strong class="d-71">Gedung B FITK, UIN Walisongo</strong>
+                                <span class="d-72">18 Mei 2025 • Pukul 14:30 WIB</span>
+                            </div>
+                        </div>
+
+                        <div class="d-73">
+                            <span class="d-74">Ringkasan Narasi Kronologi:</span>
+                            <div class="d-75">
+                                "Pada hari Minggu, 18 Mei 2025 sekitar pukul 14:30 WIB di area tangga darurat Gedung B FITK Kampus 3, terjadi kontak fisik tanpa persetujuan disertai ucapan verbal yang merendahkan martabat dan mengarah ke pelecehan seksual secara eksplisit oleh pihak terlapor..."
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Ringkasan 3: Rangkuman Berkas & Bukti -->
+                    <div class="form-box-group">
+                        <div class="preview-header-row">
+                            <div class="box-title d-63"><i class="fa-solid fa-folder-open"></i> 3. Rangkuman Berkas & Bukti Terlampir</div>
+                            <button type="button" class="badge-edit-btn" id="btn-edit-tahap2"><i class="fa-solid fa-pen"></i> Kelola Berkas (Tahap 2)</button>
+                        </div>
+                        <p class="d-64">Total berkas terenkripsi dan terindeks dalam rantai bukti digital.</p>
+
+                        <div class="file-item-card">
+                            <div class="file-item-left">
+                                <i class="fa-solid fa-file-image file-icon-img"></i>
+                                <div>
+                                    <strong class="file-name">foto_tkp_tangga_fitk_2.jpg</strong>
+                                    <span class="file-meta">2.4 MB • <span class="file-highlight"><i class="fa-solid fa-shield-cat"></i> AI Blurred (Wajah Terproteksi)</span></span>
+                                </div>
+                            </div>
+                            <span class="badge-counter status-valid d-76"><i class="fa-solid fa-circle-check"></i> Valid</span>
+                        </div>
+
+                        <div class="file-item-card d-63">
+                            <div class="file-item-left">
+                                <i class="fa-solid fa-file-pdf file-icon-pdf"></i>
+                                <div>
+                                    <strong class="file-name">kronologi_chat_whatsapp.pdf</strong>
+                                    <span class="file-meta">1.1 MB • <span class="file-highlight">Dokumen Digital Terverifikasi</span></span>
+                                </div>
+                            </div>
+                            <span class="badge-counter status-valid d-76"><i class="fa-solid fa-circle-check"></i> Valid</span>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Pernyataan & Deklarasi Kebenaran Laporan -->
+                    <div class="form-box-group">
+                        <div class="box-title"><i class="fa-solid fa-file-shield"></i> Pernyataan & Deklarasi Kebenaran Laporan</div>
+                        <p class="d-77">Harap baca dan beri tanda centang pada seluruh klausul di bawah ini sebagai pengesahan hukum digital Anda sebelum laporan diserahkan ke Tim Investigasi.</p>
+
+                        <div class="declaration-item">
+                            <input type="checkbox" id="deklarasi-1">
+                            <label for="deklarasi-1">
+                                <strong>Saya menyatakan bahwa seluruh informasi dan bukti yang dilaporkan adalah benar sesuai kejadian yang saya alami/ketahui tanpa rekayasa.</strong>
+                            </label>
+                        </div>
+
+                        <div class="declaration-item">
+                            <input type="checkbox" id="deklarasi-2">
+                            <label for="deklarasi-2">
+                                <strong>Saya menyetujui Satgas PPKS UIN Walisongo memproses laporan ini sesuai prosedur Permendikbudristek No. 30/2021 dan kode etik kampus.</strong>
+                            </label>
+                        </div>
+
+                        <div class="declaration-item d-63">
+                            <input type="checkbox" id="deklarasi-3">
+                            <label for="deklarasi-3">
+                                <strong>Saya memahami bahwa identitas saya dilindungi secara hukum dan berhak atas pendampingan bebas intimidasi.</strong>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SISI KANAN (Sidebar Tahap 3) -->
+                <div class="form-sidebar-right">
+                    
+                    <!-- Pratinjau Kode Tiket Pelacakan -->
+                    <div class="jaminan-card">
+                        <h4><i class="fa-solid fa-ticket d-26"></i> Pratinjau Kode Tiket Pelacakan</h4>
+                        <p class="d-78">
+                            Setelah tombol kirim ditekan, sistem akan menerbitkan Kode Tiket Pelacakan unik untuk memantau progres secara berkala tanpa membuka identitas publik.
+                        </p>
+
+                        <div class="ticket-preview-banner">
+                            <span class="d-79">FORMAT TIKET TERENKRIPSI</span>
+                            <strong class="d-80">WLS-2026-XXX</strong>
+                            <span class="d-81">(Nomor digit acak dibuat otomatis setelah kirim)</span>
+                        </div>
+
+                        <div class="d-82">
+                            <i class="fa-solid fa-lock d-83"></i>
+                            <span>Kode tiket dan token PIN rahasia akan dikirimkan otomatis ke surel resmi Anda dan diunduh berupa kartu laporan PDF.</span>
+                        </div>
+                    </div>
+
+                    <!-- Prosedur Pasca Pengiriman -->
+                    <div class="jaminan-card sidebar-card-pad">
+                        <h4><i class="fa-solid fa-list-check d-26"></i> Prosedur Pasca Pengiriman</h4>
+                        <div class="jaminan-list sidebar-list-custom d-84">
+                            <div class="jaminan-item">
+                                <span class="step-num d-85">1</span>
+                                <span><strong>Notifikasi Konfirmasi Instan:</strong> Diterima dalam hitungan menit via surel SSO dan SMS/WA Gateway resmi Satgas.</span>
+                            </div>
+                            <div class="jaminan-item">
+                                <span class="step-num d-85">2</span>
+                                <span><strong>Verifikasi Awal Maks. 1x24 Jam:</strong> Verifikator Satgas memeriksa kelengkapan bukti dan tingkat risiko keamanan pelapor.</span>
+                            </div>
+                            <div class="jaminan-item">
+                                <span class="step-num d-85">3</span>
+                                <span><strong>Kontak Konselor & PFA:</strong> Konselor PFA menghubungi pelapor melalui jalur komunikasi aman terpilih.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Final Tahap 3 -->
+                    <div class="action-sidebar-group d-61">
+                        <!-- Tombol Kirim Utama (Disabled default sampai 3 checkbox deklarasi dicentang) -->
+                        <button type="button" id="btn-submit-final" class="btn-lanjut-tahap3 d-86" disabled>
+                            <i class="fa-solid fa-paper-plane"></i> Kirim Laporan Pengaduan Sekarang
+                        </button>
+
+                        <button type="button" id="btn-kembali-tahap2" class="btn-draf btn-back-link d-62">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke Tahap 2: Unggah Bukti
+                        </button>
+
+                        <div class="d-87">
+                            <button type="button" class="btn-draf d-88"><i class="fa-solid fa-bookmark"></i> Simpan Draf</button>
+                            <button type="button" class="btn-draf d-88"><i class="fa-solid fa-print"></i> Cetak Pratinjau</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SEKSI LACAK STATUS -->
+    <div class="lacak-status-section" id="section-lacak-status">
+        
+        <!-- 1. BARIS ATAS: Kolom Pencarian Kode Tiket (Selalu Tampil) -->
+        <div class="lacak-top-banner d-89">
+            <div class="d-90">
+                <div class="icon-box d-91"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <div>
+                    <h3 class="d-92">Pelacakan Transparan Status Pengaduan</h3>
+                    <p class="d-93">Masukkan Kode Tiket Pelacakan unik yang Anda terima saat mengajukan laporan untuk memantau progres investigasi Satgas secara real-time.</p>
+                </div>
+            </div>
+
+            <div class="d-94">
+                <div class="d-95">
+                    <i class="fa-solid fa-ticket d-96"></i>
+                    <input type="text" id="input-kode-tiket" placeholder="Masukkan Kode Tiket Anda (Contoh: WLS-2026-001)" class="input-style d-97">
+                </div>
+                <button type="button" id="btn-lacak-tiket" class="btn-primary d-35">
+                    <i class="fa-solid fa-magnifying-glass"></i> Periksa
+                </button>
+            </div>
+            <span class="d-98" id="pesan-error-tiket"><i class="fa-solid fa-circle-exclamation"></i> Silakan masukkan Kode Tiket Pelacakan terlebih dahulu!</span>
+        </div>
+
+        <!-- 2. HASIL PENCARIAN (Nomor Berkas di Kiri & Timeline di Kanan) -->
+        <!-- Awalnya disembunyikan (d-none), baru MUNCUL DI ATAS setelah Periksa diklik -->
+        <div id="hasil-lacak-wrapper" class="d-none d-99">
+            <div class="d-100">
+                Sinkronisasi Terakhir: <strong class="d-26">Hari ini, 16:42 WIB</strong>
+            </div>
+
+            <div class="lacak-grid-layout">
+                <!-- KIRI: Nomor Berkas Registrasi -->
+                <div class="timeline-card-box d-63">
+                    <div class="d-101">
+                        <div>
+                            <span class="d-102">NOMOR BERKAS REGISTRASI</span>
+                            <strong class="d-103" id="tampil-kode-tiket">WLS-2026-001</strong>
+                        </div>
+                        <span class="status-badge-live">● Dalam Investigasi & Penanganan</span>
+                    </div>
+
+                    <div class="d-104">
+                        <div class="preview-box-card d-63">
+                            <span class="d-105">KLASIFIKASI INSIDEN / DUGAAN:</span>
+                            <strong class="d-106">Perundungan & Kerusakan Fasilitas</strong>
+                        </div>
+
+                        <div class="preview-box-card d-63">
+                            <span class="d-107">LOKASI KEJADIAN TERVERIFIKASI:</span>
+                            <span class="d-108">KAMPUS 3</span>
+                            <p class="d-109">Perpustakaan Pusat Kampus 3 UIN Walisongo (Lantai 2 - Area Ruang Baca Mandiri & Selasar Barat)</p>
+                        </div>
+
+                        <div class="input-row-2">
+                            <div class="preview-box-card d-63">
+                                <span class="d-105">TANGGAL LAPOR:</span>
+                                <strong class="d-71">12 Mei 2026</strong>
+                                <span class="d-110">14:35 WIB</span>
+                            </div>
+                            <div class="preview-box-card d-63">
+                                <span class="d-105">TINGKAT PENANGANAN:</span>
+                                <strong class="d-111"><i class="fa-solid fa-flag"></i> Prioritas Tinggi</strong>
+                                <span class="d-110">SLA Response: 24 Jam</span>
+                            </div>
+                        </div>
+
+                        <div class="preview-box-card d-63">
+                            <span class="d-112">TIM PENANGANAN YANG DITUGASKAN:</span>
+                            <strong class="d-113">Satgas PPKS & Komite Etik Mahasiswa</strong>
+                            <div class="d-114">
+                                <span class="badge-unit d-115">Investigator #3 (Hukum)</span>
+                                <span class="badge-unit d-116">Konselor Klinis PFA</span>
+                            </div>
+                        </div>
+
+                        <div class="d-117">
+                            <button type="button" class="btn-draf d-118"><i class="fa-solid fa-file-pdf"></i> Unduh Resume PDF</button>
+                            <a href="https://wa.me/62895421850701?text=Halo%20Admin,%20saya%20ingin%20berkonsultasi%20terkait%20pengaduan%20saya." target="_blank" class="btn-primary d-119">
+                                <i class="fa-solid fa-comments"></i> Pesan Aman
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KANAN: Timeline & Progres Penanganan Kasus -->
+                <div class="timeline-card-box d-63">
+                    <div class="d-120">
+                        <h4 class="d-121">Timeline & Progres Penanganan Kasus</h4>
+                        <span class="d-122">Progres Aktual: Tahap 4 dari 5 (75%)</span>
+                    </div>
+
+                    <div class="d-123">
+                        <div class="d-124"></div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="timeline-icon-dot"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <div class="d-125">
+                                <span>1. Laporan Diterima Sistem</span>
+                                <span class="d-126">12 Mei 2026, 14:35 WIB</span>
+                            </div>
+                            <p class="d-127">Berkas pengaduan digital telah berhasil terenkripsi, tersimpan di server keamanan kampus, dan kode tiket diterbitkan kepada pelapor secara unik.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="timeline-icon-dot"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <div class="d-125">
+                                <span>2. Sedang Diverifikasi Tim Triage & AI Scanner</span>
+                                <span class="d-126">12 Mei 2026, 15:10 WIB</span>
+                            </div>
+                            <p class="d-127">Sistem pemindaian dokumen awal mendeteksi kesesuaian bukti permulaan, penilaian ancaman langsung, dan penentuan yurisdiksi kode etik mahasiswa.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="timeline-icon-dot"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <div class="d-125">
+                                <span>3. Ditugaskan ke Investigator & Konselor PFA</span>
+                                <span class="d-126">12 Mei 2026, 16:00 WIB</span>
+                            </div>
+                            <p class="d-127">Berkas resmi diserahkan kepada 2 petugas penanggung jawab independen: Tim Investigator Lapangan Satpam & Konselor Psychological First Aid (PFA).</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step active-process d-128">
+                        <div class="timeline-icon-dot d-129"><i class="fa-solid fa-rotate"></i></div>
+                        <div>
+                            <div class="d-125">
+                                <span>4. Sesi Klarifikasi & Penanganan Mediasi Rahasia</span>
+                                <span class="status-badge-live d-29">Sedang Berjalan</span>
+                            </div>
+                            <p class="d-130">Pemeriksaan keterangan saksi kunci dan kompilasi rekaman pengawas koridor Gedung Perpustakaan Kampus 3. Pelapor dijadwalkan sesi daring tertutup.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step pending">
+                        <div class="timeline-icon-dot"><i class="fa-solid fa-lock"></i></div>
+                        <div>
+                            <div class="d-131">
+                                <span>5. Rekomendasi Sanksi Etik & Penyelesaian Kasus</span>
+                                <span class="d-132">Tahap Berikutnya</span>
+                            </div>
+                            <p class="d-133">Penerbitan Berita Acara Pemeriksaan (BAP) final, rekomendasi putusan sanksi etik kepada Rektorat, pemulihan sarana, serta monitoring jaminan keamanan jangka panjang.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. HAK & PERLINDUNGAN (Kiri) + KANAL KOMUNIKASI (Kanan) -->
+        <!-- Tampil dari awal di bawah pencarian, lalu otomatis 'terdorong' ke bawah ketika hasil pencarian muncul -->
+        <div class="lacak-grid-layout">
+            <!-- KIRI: Hak & Perlindungan -->
+            <div class="timeline-card-box">
+                    <h4 class="d-134">
+                        <i class="fa-solid fa-shield-heart d-26"></i> Hak & Perlindungan Anda Selama Proses
+                    </h4>
+                    <p class="d-135">
+                        UIN Walisongo Semarang berkomitmen penuh memberikan rasa aman tanpa kompromi kepada setiap pelapor maupun saksi yang berpartisipasi menegakkan keadilan kampus.
+                    </p>
+                    <div class="jaminan-list d-136">
+                        <div class="jaminan-item"><i class="fa-solid fa-circle-check"></i><span>Bebas dari segala bentuk intimidasi akademik, ancaman penurunan nilai, maupun sanksi sepihak.</span></div>
+                        <div class="jaminan-item"><i class="fa-solid fa-circle-check"></i><span>Pendampingan psikologis intensif dan gratis oleh psikolog klinis UIN Walisongo Career Center.</span></div>
+                        <div class="jaminan-item"><i class="fa-solid fa-circle-check"></i><span>Bantuan advokasi hukum pro-bono (cuma-cuma) melalui LKBH Fakultas Syari'ah & Hukum.</span></div>
+                        <div class="jaminan-item"><i class="fa-solid fa-circle-check"></i><span>Penyediaan fasilitas ruang aman darurat (safe house) bilamana diperlukan tindakan evakuasi segera.</span></div>
+                    </div>
+                </div>
+
+            <!-- KANAN: Kanal Komunikasi Terenkripsi Anonim -->
+            <div>
+                <div class="chat-box-container d-61">
+                    <div class="d-137">
+                        <h4 class="d-138">
+                            <i class="fa-solid fa-comments d-26"></i> Kanal Komunikasi Terenkripsi Anonim
+                        </h4>
+                        <span class="d-139">● Saluran Aktif</span>
+                    </div>
+                    <p class="d-140">Kanal percakapan ini disamarkan. Nomor telepon, surel, dan nama asli Anda tidak ditampilkan pada investigator.</p>
+
+                    <div class="chat-message-item">
+                        <strong class="d-141">Investigator #3 (Satgas) • 12 Mei, 16:15 WIB</strong>
+                        Salam damai. Laporan Anda telah kami terima secara komprehensif. Apakah Anda memiliki tambahan catatan nama saksi yang berada di lantai 2 perpustakaan saat kejadian?
+                    </div>
+
+                    <div class="chat-message-item pelapor">
+                        <strong class="d-142">Anda (Pelapor Terlindungi) • 12 Mei, 16:22 WIB</strong>
+                        Terima kasih. Terdapat dua rekan mahasiswa jurusan Komunikasi Islam yang sempat melihat di lorong buku barat. Saya juga memiliki foto tambahan pintu lemari loker yang rusak.
+                    </div>
+
+                    <div class="chat-input-row">
+                        <input type="text" placeholder="Tulis pesan rahasia atau lampirkan klarifikasi susulan...">
+                        <button class="btn-primary d-143">Kirim <i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="edukasi-section" id="section-edukasi">
+    <div class="edukasi-header-top">
+        <div class="edukasi-title-box">
+            <h2>Edukasi Keamanan Kampus</h2>
+            <p>Kenali risiko, pahami cara pencegahan, dan bersama wujudkan lingkungan kampus UIN Walisongo yang bermartabat, aman, dan inklusif.</p>
+        </div>
+        <div class="modul-badge-top">
+            <div class="modul-badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+                <strong class="d-144">6 Modul Riset</strong>
+                <span class="d-110">Panduan Standar Satgas PPKS & K3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-chips-row">
+        <button class="chip-btn active">Semua (6)</button>
+        <button class="chip-btn">Pencegahan Kekerasan</button>
+        <button class="chip-btn">Kejahatan & Pencurian</button>
+        <button class="chip-btn">Tips Keamanan</button>
+        <button class="chip-btn">Berita & Kebijakan</button>
+    </div>
+
+    <!-- Grid 6 Kartu Edukasi (Masing-masing tertaut ke Makalah/Jurnal PDF) -->
+    <div class="edukasi-grid">
+        
+        <!-- KARTU 1 -->
+        <a href="https://prosiding.aripi.or.id/index.php/PROSEMNASIPI/article/download/20/39/163" target="_blank" class="edu-card">
+            <div class="edu-img-wrapper">
+                <img src="/assets/img/rektorat.jpeg" alt="Aktivitas Lingkungan Kampus">
+                <span class="badge-cat-top">● Tips Keamanan</span>
+                <span class="badge-read-time">4 menit baca</span>
+            </div>
+            <div class="edu-card-body">
+                <div class="edu-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 12 Mei 2026</span>
+                    <span>● Satgas Ketertiban Kampus</span>
+                </div>
+                <h3>5 Tips Aman Beraktivitas di Lingkungan Kampus</h3>
+                <p>Tips sederhana menjaga diri saat malam hari di area sepi, pemanfaatan rute patroli satpam, dan pentingnya koordinasi antar rekan mahasiswa...</p>
+                <span class="link-baca-selengkapnya">Baca Selengkapnya (Makalah PDF) <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <!-- KARTU 2 -->
+        <a href="https://ukinstitute.org/journals/ib/article/download/4446/pdf" target="_blank" class="edu-card">
+            <div class="edu-img-wrapper">
+                <img src="/assets/img/Gedung.jpeg" alt="Pencegahan Kekerasan Seksual">
+                <span class="badge-cat-top d-145">● Pencegahan Kekerasan</span>
+                <span class="badge-read-time">6 menit baca</span>
+            </div>
+            <div class="edu-card-body">
+                <div class="edu-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 10 Mei 2026</span>
+                    <span>● Satgas PPKS UIN</span>
+                </div>
+                <h3>Pentingnya Melaporkan Kekerasan Seksual di Kampus</h3>
+                <p>Laporkan setiap bentuk kekerasan dan pelecehan sekecil apapun. Kamu tidak sendiri, Satgas PPKS UIN siap memberikan bantuan dan penanganan...</p>
+                <span class="link-baca-selengkapnya">Baca Selengkapnya (Makalah PDF) <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <!-- KARTU 3 -->
+        <a href="https://ojs.daarulhuda.or.id/index.php/MHI/article/download/357/392" target="_blank" class="edu-card">
+            <div class="edu-img-wrapper">
+                <img src="/assets/img/Gedung.jpeg" alt="Area Rawan Malam Hari">
+                <span class="badge-cat-top">● Tips Keamanan</span>
+                <span class="badge-read-time">5 menit baca</span>
+            </div>
+            <div class="edu-card-body">
+                <div class="edu-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 8 Mei 2026</span>
+                    <span>● Keamanan Kampus 3</span>
+                </div>
+                <h3>Hindari Area Rawan di Kampus Saat Malam Hari</h3>
+                <p>Kenali titik-titik penerangan minim dan cara menghindarinya agar aktivitas malam hari di gedung laboratorium atau perpustakaan tetap aman...</p>
+                <span class="link-baca-selengkapnya">Baca Selengkapnya (Makalah PDF) <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <!-- KARTU 4 -->
+        <a href="https://ejurnal.esaunggul.ac.id/index.php/Formil/article/view/8771" target="_blank" class="edu-card">
+            <div class="edu-img-wrapper">
+                <img src="/assets/img/Gedung.jpeg" alt="Kejahatan & Pencurian">
+                <span class="badge-cat-top d-146">● Kejahatan & Pencurian</span>
+                <span class="badge-read-time">3 menit baca</span>
+            </div>
+            <div class="edu-card-body">
+                <div class="edu-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 5 Mei 2026</span>
+                    <span>● Biro Umum Kampus</span>
+                </div>
+                <h3>Cara Mengamankan Barang Pribadi di Fasilitas Umum Kampus</h3>
+                <p>Panduan praktis penitipan tas di perpustakaan pusat, pemakaian kunci ganda kendaraan di area parkir terpadu, dan pencegahan kelalaian...</p>
+                <span class="link-baca-selengkapnya">Baca Selengkapnya (Makalah PDF) <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <!-- KARTU 5 -->
+        <a href="https://journal.unika.ac.id/index.php/jhpk/article/download/2670/pdf_2" target="_blank" class="edu-card">
+            <div class="edu-img-wrapper">
+                <img src="/assets/img/rektorat.jpeg" alt="Etika & Perundungan">
+                <span class="badge-cat-top d-147">● Edukasi Etik & Budaya</span>
+                <span class="badge-read-time">7 menit baca</span>
+            </div>
+            <div class="edu-card-body">
+                <div class="edu-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 3 Mei 2026</span>
+                    <span>● Dewan Kode Etik Kampus</span>
+                </div>
+                <h3>Etika dan Pencegahan Perundungan (Bullying) di Lingkungan Akademik</h3>
+                <p>Membangun kultur akademik yang saling memanusiakan dan menghormati, identifikasi perundungan verbal maupun daring, serta jalur pengaduan...</p>
+                <span class="link-baca-selengkapnya">Baca Selengkapnya (Makalah PDF) <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <!-- KARTU 6 -->
+        <a href="https://www.researchgate.net/publication/378777138_Pencegahan_Tindak_Perundungan_di_Lingkungan_Kampus_Bersama_Ciptakan_Kehidupan_Kampus_yang_Nyaman_dan_Aman" target="_blank" class="edu-card">
+            <div class="edu-img-wrapper">
+                <img src="/assets/img/rektorat.jpeg" alt="Orang Mencurigakan">
+                <span class="badge-cat-top">● Tips Keamanan</span>
+                <span class="badge-read-time">4 menit baca</span>
+            </div>
+            <div class="edu-card-body">
+                <div class="edu-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 1 Mei 2026</span>
+                    <span>● Satpam & Pengamanan Obvit</span>
+                </div>
+                <h3>Kenali Tanda-tanda Orang Mencurigakan di Sekitar Gedung Kampus</h3>
+                <p>Indikator perilaku yang tidak lazim, tata cara menolak interaksi yang mencurigakan secara aman, serta kapan waktu yang tepat untuk melapor...</p>
+                <span class="link-baca-selengkapnya">Baca Selengkapnya (Makalah PDF) <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+    </div>
+</div>
+<div class="buku-saku-section">
+    <!-- Banner Utama -->
+    <div class="buku-saku-banner">
+        <div class="buku-saku-content">
+            <span class="badge-dokumen-resmi">
+                <i class="fa-solid fa-file-shield"></i> Dokumen Resmi UIN Walisongo Semarang
+            </span>
+            <h2>Unduh Buku Saku Pedoman Anti-Kekerasan & Tanggap Insiden</h2>
+            <p>Panduan lengkap regulasi rektorat, tata cara pelaporan rahasia, formulir pendampingan korban kekerasan seksual (PPKS), dan daftar kontak darurat 24 jam setiap fakultas.</p>
+            
+            <div class="buku-saku-meta">
+                <span><i class="fa-solid fa-circle-check"></i> Format PDF Resmi</span>
+                <span><i class="fa-solid fa-circle-check"></i> Ukuran 4.8 MB</span>
+                <span><i class="fa-solid fa-circle-check"></i> Edisi Revisi 2026</span>
+            </div>
+        </div>
+
+        <div class="buku-saku-actions">
+            <!-- Tombol Unduh langsung ke file /assets/docs/PedomanEtik.pdf -->
+            <a href="/assets/docs/PedomanEtik.pdf" download="Buku_Saku_Pedoman_PPKS_UIN_Walisongo.pdf" class="btn-download-pdf">
+                <i class="fa-solid fa-file-pdf d-148"></i> Unduh Buku Saku (PDF)
+            </a>
+            <!-- Tombol Baca Online langsung membuka PDF di tab baru -->
+            <a href="/assets/docs/PedomanEtik.pdf" target="_blank" class="btn-baca-online">
+                <i class="fa-solid fa-book-open"></i> Baca Online
+            </a>
+        </div>
+    </div>
+
+    <!-- 3 Kartu Fitur Layanan Ringkas -->
+    <div class="layanan-grid-3">
+        <!-- Kartu 1 -->
+        <div class="layanan-card">
+            <div class="layanan-icon-box d-31">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <h4>Jaminan Kerahasian</h4>
+                <p>Semua pelaporan melalui portal terlindungi enkripsi dan dapat diajukan secara anonim tanpa membuka data mahasiswa.</p>
+            </div>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div class="layanan-card">
+            <div class="layanan-icon-box d-116">
+                <i class="fa-solid fa-user-gear"></i>
+            </div>
+            <div>
+                <h4>Konseling Profesional</h4>
+                <p>Tim psikolog dan konselor tersertifikasi siap mendampingi korban tanpa biaya dan penuh rasa empati.</p>
+            </div>
+        </div>
+
+        <!-- Kartu 3 -->
+        <div class="layanan-card">
+            <div class="layanan-icon-box d-34">
+                <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div>
+                <h4>Hotline Darurat 24/7</h4>
+                <p>Hubungi posko satpam utama di <strong>(024) 7604554</strong> jika Anda memerlukan pertolongan mendesak di kampus.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="pusat-bantuan-section" id="section-pusat-bantuan">
+    <div class="pb-top-header">
+        <div>
+            <div class="pb-tag">● LAYANAN INFORMASI & DUKUNGAN</div>
+            <h2>Pusat Bantuan</h2>
+            <p>Temukan panduan praktis, kepastian proteksi data, dan jawaban cepat seputar pelaporan insiden keamanan di lingkungan UIN Walisongo.</p>
+        </div>
+        <span class="badge-satgas-siaga">● Satgas PPKS Siaga</span>
+    </div>
+
+    <!-- 4 Kartu Panduan Atas -->
+    <div class="pb-cards-grid">
+        <div class="pb-card-item">
+            <div>
+                <div class="pb-icon-box"><i class="fa-solid fa-clipboard-list"></i></div>
+                <h3>Cara Melapor</h3>
+                <p>Panduan sistematis langkah demi langkah mengisi formulir pengaduan serta kelengkapan kronologi bukti pendukung.</p>
+            </div>
+            <a href="#formulir-pengaduan" class="pb-card-link">Lihat Panduan <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="pb-card-item">
+            <div>
+                <div class="pb-icon-box"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>Status Pengaduan</h3>
+                <p>Cara memeriksa perkembangan tiket investigasi, verifikasi satgas lapangan, dan tahapan tindak lanjut laporan.</p>
+            </div>
+            <a href="#section-lacak-status" class="pb-card-link">Lihat Panduan <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="pb-card-item">
+            <div>
+                <div class="pb-icon-box"><i class="fa-solid fa-user-shield"></i></div>
+                <h3>Kerahasiaan & Anonim</h3>
+                <p>Informasi jaminan perlindungan pelapor, mekanisme anonimitas total, serta standar enkripsi privasi terakreditasi.</p>
+            </div>
+            <a href="#" class="pb-card-link">Lihat Panduan <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="pb-card-item">
+            <div>
+                <div class="pb-icon-box"><i class="fa-solid fa-phone"></i></div>
+                <h3>Kontak Darurat</h3>
+                <p>Daftar hotline krusial kampus, pos jaga keamanan perimeter, dan unit penanganan trauma medis terdekat.</p>
+            </div>
+            <a href="tel:02412345678" class="pb-card-link">Lihat Kontak <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Layout Utama: Accordion FAQ (Kiri) & Sidebar Sticky (Kanan) -->
+    <div class="faq-layout-container">
+        
+        <!-- SISI KIRI: FAQ Accordion -->
+        <div class="faq-main-left">
+            <h3>Pertanyaan yang Sering Diajukan</h3>
+            <p class="faq-subtext">Klarifikasi seputar tata cara penanganan dan hak privasi civitas.</p>
+
+            <div class="faq-accordion">
+                <!-- FAQ 1 (Default Terbuka) -->
+                <div class="faq-item active">
+                    <div class="faq-header">
+                        <h4>Apakah saya bisa melapor secara anonim?</h4>
+                        <i class="fa-solid fa-chevron-down faq-icon-arrow"></i>
+                    </div>
+                    <div class="faq-content-body">
+                        <p><strong>Ya, sepenuhnya bisa.</strong> Platform WaliSiaga dirancang dengan perlindungan privasi tingkat tinggi. Anda berhak memilih opsi <em>Pelapor Anonim</em> pada formulir aduan.</p>
+                        <p>Sistem tidak akan mencatat nama, NIM, maupun email Anda. Anda akan diberikan <strong>Kode Tiket Unik</strong> terenkripsi untuk memantau proses tindak lanjut tanpa perlu membeberkan identitas asli kepada tim satgas lapangan.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>Berapa lama biasanya laporan diproses?</h4>
+                        <i class="fa-solid fa-chevron-down faq-icon-arrow"></i>
+                    </div>
+                    <div class="faq-content-body">
+                        <p>Laporan bertanda <strong>Darurat</strong> akan direspons oleh tim lapangan dalam kurun waktu <strong>5 - 15 menit</strong>. Untuk laporan pengaduan non-darurat atau kekerasan berkala, verifikasi awal dilakukan maksimal <strong>1 x 24 jam kerja</strong> oleh Satgas PPKS UIN Walisongo.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>Bagaimana cara melacak status pengaduan?</h4>
+                        <i class="fa-solid fa-chevron-down faq-icon-arrow"></i>
+                    </div>
+                    <div class="faq-content-body">
+                        <p>Akses menu <strong>Lacak Status</strong> pada bilah navigasi utama, lalu masukkan kode referensi tiket Anda (misal: <code>WLS-2026-001</code>). Anda dapat melihat linimasa penanganan secara transparan, mulai dari penerimaan bukti, penugasan investigator, hingga kesimpulan penyelesaian.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>Apa yang harus dilakukan jika terjadi keadaan darurat di kampus?</h4>
+                        <i class="fa-solid fa-chevron-down faq-icon-arrow"></i>
+                    </div>
+                    <div class="faq-content-body">
+                        <p>Segera hubungi hotline darurat Pos Keamanan Terpadu di <strong>(024) 1234 5678</strong> atau hubungi pos komando satpam terdekat pada masing-masing fakultas. Tetap tenang, hindari konfrontasi langsung, dan jika memungkinkan dokumentasikan situasi dari jarak yang aman.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>Apakah data saya aman dan dijamin oleh Satgas PPKS?</h4>
+                        <i class="fa-solid fa-chevron-down faq-icon-arrow"></i>
+                    </div>
+                    <div class="faq-content-body">
+                        <p>Seluruh data aduan disimpan di server kampus yang terenkripsi penuh sesuai dengan Permendikbudristek No. 30 Tahun 2021 dan Keputusan Rektor UIN Walisongo tentang Pencegahan Kekerasan Seksual & Perundungan. Akses berkas dibatasi hanya untuk investigator terakreditasi yang telah menandatangani pakta integritas kerahasian.</p>
+                    </div>
+                </div>
+                <!-- FAQ 6 (Tambahan Baru) -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>Apakah saya bisa membatalkan atau mengubah data laporan yang sudah dikirim?</h4>
+                        <i class="fa-solid fa-chevron-down faq-icon-arrow"></i>
+                    </div>
+                    <div class="faq-content-body">
+                        <p>Laporan yang sudah diserahkan tidak dapat diubah atau dihapus secara langsung demi menjaga validitas dan integritas proses investigasi Satgas.</p>
+                        <p>Namun, Anda dapat menyampaikan klarifikasi susulan, koreksi data, atau mengunggah bukti tambahan kapan saja melalui <strong>Kanal Komunikasi Terenkripsi</strong> di menu <em>Lacak Status</em> dengan memasukkan Kode Tiket Anda.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>Apakah saya bisa mendapatkan pendampingan psikologis atau bantuan hukum selama proses penanganan?</h4>
+                        <i class="fa-solid fa-chevron-down faq-icon-arrow"></i>
+                    </div>
+                    <div class="faq-content-body">
+                        <p><strong>Ya, tentu saja.</strong> Seluruh pelapor, korban, maupun saksi berhak mendapatkan layanan pendampingan pemulihan trauma serta bantuan hukum tanpa dipungut biaya (*pro-bono*).</p>
+                        <p>Satgas PPKS UIN Walisongo bekerja sama dengan tim konselor profesional dan LKBH Fakultas Syari'ah & Hukum untuk memberikan ruang aman, konseling psikologis (PFA), serta advokasi perlindungan hak-hak Anda selama proses investigasi berlangsung.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SISI KANAN: Sidebar Sticky (Tetap Diam di Tempat saat FAQ Di-scroll) -->
+        <div class="faq-sidebar-right">
+            <div class="bantuan-langsung-card">
+                <div class="bl-head">
+                    <div class="bl-icon"><i class="fa-solid fa-headset"></i></div>
+                    <div>
+                        <h4>Butuh Bantuan Langsung?</h4>
+                        <p>Hubungi petugas keamanan atau satgas kampus melalui:</p>
+                    </div>
+                </div>
+
+                <div class="kontak-info-list">
+                    <div class="kontak-info-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <span>Pos Keamanan Utama</span>
+                            <strong>Pos Keamanan Terpadu UIN Kampus 3</strong>
+                            <span class="d-149">(024) 1234 5678</span>
+                        </div>
+                    </div>
+
+                    <div class="kontak-info-item">
+                        <i class="fa-brands fa-whatsapp d-9"></i>
+                        <div>
+                            <span>WhatsApp Respon Cepat Satgas</span>
+                            <strong>Hotline Satgas PPKS & Konseling</strong>
+                            <span class="d-149">+62 811-2345-6789</span>
+                        </div>
+                    </div>
+
+                    <div class="kontak-info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <span>Surat Elektronik Resmi</span>
+                            <strong>Email Keamanan</strong>
+                            <span class="d-149">keamanan@walisongo.ac.id</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/6281123456789" target="_blank" class="btn-hubungi-sekarang">
+                    Hubungi Sekarang <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <span class="d-150">Layanan siaga tanggap darurat aktif 24 jam / 7 hari seminggu.</span>
+            </div>
+
+            <!-- Peta Lokasi (Sesuai Gambar) -->
+            <div class="map-box-card">
+                <div class="map-header-top">
+                    <span><i class="fa-solid fa-location-dot d-26"></i> Gedung Pusat Keamanan Terpadu</span>
+                    <span class="d-81">Kampus 3</span>
+                </div>
+                <div class="map-iframe-container">
+                    <iframe src="https://maps.google.com/maps?q=UIN%20Walisongo%20Semarang%20Kampus%203&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- Modal Laporan Saya & Kode Tiket -->
+<div id="modal-laporan-saya" class="d-none d-151">
+    <div class="d-152">
+        <div class="d-101">
+            <h3 class="d-153"><i class="fa-solid fa-file-lines d-26"></i> Riwayat Laporan & Kode Tiket Saya</h3>
+            <button class="d-154" type="button" id="close-modal-laporan"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="d-155">Berikut adalah daftar pengaduan yang pernah kamu ajukan. Gunakan tombol untuk langsung melacak statusnya.</p>
+
+        <div class="d-156">
+            <!-- Item Laporan 1 -->
+            <div class="d-157">
+                <div>
+                    <span class="d-158">Tiket: WLS-2026-001</span>
+                    <h4 class="d-159">Perundungan & Kerusakan Fasilitas</h4>
+                    <span class="d-72">Tanggal: 12 Mei 2026 • Status: <strong class="d-147">Dalam Investigasi</strong></span>
+                </div>
+                <button type="button" class="btn-lacak-direct d-160" data-kode="WLS-2026-001">
+                    Lacak Status ➔
+                </button>
+            </div>
+        </div>
+
+        <button type="button" id="btn-tutup-modal" class="btn-secondary d-161">Tutup</button>
+    </div>
+</div>
+  </template>
+
+  <!-- ===================== HALAMAN ADMIN ===================== -->
+  <template id="view-admin" data-title="WaliSiaga - Dashboard Admin & Pelacakan Laporan">
+
+  <!-- Background Gelembung 3D -->
+  <div class="bg-bubbles-3d">
+    <div class="bubble-3d bubble-1"></div>
+    <div class="bubble-3d bubble-2"></div>
+  </div>
+
+  <!-- Header / Navbar Admin -->
+  <header>
+    <div class="navbar-brand">
+      <div class="logo-box">
+        <i class="fa-solid fa-shield-halved a-1"></i>
+      </div>
+      <div class="brand-text">
+        <h1>WaliSiaga Admin</h1>
+        <span>PUSAT KENDALI PENGADUAN KAMPUS</span>
+      </div>
+    </div>
+
+    <!-- Bagian Pojok Kanan Atas -->
+    <div class="navbar-right-actions">
+      <div class="admin-profile">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Satgas PPKS</span>
+        <span class="admin-badge">ADMIN</span>
+      </div>
+      <a href="/logout" class="sso-btn">
+        <i class="fa-solid fa-right-to-bracket"></i> Keluar
+      </a>
+    </div>
+  </header>
+
+  <!-- Sub Banner -->
+  <div class="sub-banner">
+    <div class="a-2">
+      <span class="badge-aktif">● PANEL KONTROL LAPORAN TERSTRUKTUR</span>
+      <span class="a-3">Menampilkan Data Diri, Kronologi, & Bukti Foto Terverifikasi SHA-256</span>
+    </div>
+    <div class="a-4">
+      <i class="fa-solid fa-lock a-5"></i> Enkripsi Data Akses Terbatas
+    </div>
+  </div>
+
+  <main>
+    <!-- Card Statistik Laporan -->
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-label">Total Laporan</span><span class="stat-icon"><i class="fa-solid fa-inbox"></i></span></div>
+        <div class="stat-value">128</div>
+        <div class="stat-foot">Periode Akademik <b>2026/2027</b></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-label">Perlu Verifikasi</span><span class="stat-icon a-6"><i class="fa-solid fa-clock"></i></span></div>
+        <div class="stat-value">12</div>
+        <div class="stat-foot">Menunggu pemeriksaan awal</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-label">Proses Investigasi</span><span class="stat-icon a-7"><i class="fa-solid fa-magnifying-glass"></i></span></div>
+        <div class="stat-value">23</div>
+        <div class="stat-foot">Pemeriksaan lapangan aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-label">Selesai Ditangani</span><span class="stat-icon"><i class="fa-solid fa-circle-check"></i></span></div>
+        <div class="stat-value">93</div>
+        <div class="stat-foot">Penyelesaian tercatat <b>72.7%</b></div>
+      </div>
+    </section>
+
+    <!-- Panel Antrean Laporan Bergeser ke Samping (Horizontal Scroll) -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title"><i class="fa-solid fa-layer-group a-8"></i> Daftar Laporan Masuk</h2>
+          <div class="panel-subtitle">Geser ke samping untuk melihat seluruh laporan dalam antrean terstruktur.</div>
+        </div>
+      </div>
+
+      <!-- Filter & Pencarian -->
+      <div class="filter-bar">
+        <div class="searchbox">
+          <i class="fa-solid fa-magnifying-glass a-3"></i>
+          <input type="text" id="searchInput" placeholder="Cari kode tiket, pelapor, atau kategori laporan...">
+        </div>
+        <div class="filters" id="filterGroup">
+          <button class="filter active" data-filter="all">Semua Laporan</button>
+          <button class="filter" data-filter="verify">Perlu Verifikasi</button>
+          <button class="filter" data-filter="investigate">Investigasi</button>
+          <button class="filter" data-filter="done">Selesai</button>
+        </div>
+      </div>
+
+      <!-- Wadah Antrean Memanjang ke Samping (Horizontal) -->
+      <div class="queue-horizontal-wrapper" id="ticketListHorizontal">
+        
+        <!-- Ticket 1 -->
+        <article class="ticket-card selected" data-ticket="WLS-2026-001">
+          <div>
+            <div class="ticket-card-top">
+              <span class="ticket-code">WLS-2026-001</span>
+              <span class="badge investigate"><i class="fa-solid fa-magnifying-glass"></i> Investigasi</span>
+            </div>
+            <h3 class="ticket-title">Perundungan & Kerusakan Fasilitas di Perpustakaan</h3>
+            <div class="ticket-meta-list">
+              <span class="meta-item"><i class="fa-solid fa-user"></i> Ahmad Faiz Al-Faruqi</span>
+              <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Kampus 3 · Perpustakaan</span>
+              <span class="meta-item"><i class="fa-solid fa-calendar"></i> 12 Mei 2026</span>
+            </div>
+          </div>
+          <div class="a-9">
+            <span class="a-10">Prioritas: <b class="a-11">Tinggi</b></span>
+            <span class="a-12">Rincian <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </article>
+
+        <!-- Ticket 2 -->
+        <article class="ticket-card" data-ticket="WS-2026-0148">
+          <div>
+            <div class="ticket-card-top">
+              <span class="ticket-code">WS-2026-0148</span>
+              <span class="badge investigate"><i class="fa-solid fa-magnifying-glass"></i> Investigasi</span>
+            </div>
+            <h3 class="ticket-title">Lampu penerangan redup di koridor gedung</h3>
+            <div class="ticket-meta-list">
+              <span class="meta-item"><i class="fa-solid fa-user"></i> SSO Terverifikasi</span>
+              <span class="meta-item"><i class="fa-solid fa-location-dot"></i> FST · Gedung B</span>
+              <span class="meta-item"><i class="fa-solid fa-calendar"></i> 22 Okt 2026</span>
+            </div>
+          </div>
+          <div class="a-9">
+            <span class="a-10">Prioritas: <b class="a-13">Sedang</b></span>
+            <span class="a-12">Rincian <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </article>
+
+        <!-- Ticket 3 -->
+        <article class="ticket-card" data-ticket="WS-2026-0147">
+          <div>
+            <div class="ticket-card-top">
+              <span class="ticket-code">WS-2026-0147</span>
+              <span class="badge verify"><i class="fa-solid fa-clock"></i> Verifikasi</span>
+            </div>
+            <h3 class="ticket-title">Laporan dugaan pelanggaran kode etik</h3>
+            <div class="ticket-meta-list">
+              <span class="meta-item"><i class="fa-solid fa-user"></i> Anonim (Rahasia)</span>
+              <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Perpustakaan Pusat</span>
+              <span class="meta-item"><i class="fa-solid fa-calendar"></i> 22 Okt 2026</span>
+            </div>
+          </div>
+          <div class="a-9">
+            <span class="a-10">Prioritas: <b class="a-11">Tinggi</b></span>
+            <span class="a-12">Rincian <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Detail Laporan & Kendali Admin -->
+    <section class="panel">
+      <div class="detail-workspace">
+        
+        <!-- Sisi Kiri: Rincian Lengkap Dokumen & Pelacakan Status SAMA DENGAN USER -->
+        <div>
+          <div class="a-14">
+            <span class="a-15" id="detailCode">WLS-2026-001</span>
+            <span id="detailBadge" class="badge investigate">Dalam Investigasi & Penanganan</span>
+          </div>
+          
+          <h2 class="a-16" id="detailTitle">Perundungan & Kerusakan Fasilitas di Perpustakaan</h2>
+          <p class="a-17"><span id="detailDate">12 Mei 2026</span> • <span id="detailPlace">Kampus 3 · Perpustakaan Pusat (Lantai 2)</span></p>
+
+          <div class="priority-box">
+            <div>
+              <strong>Tingkat Prioritas Laporan</strong>
+              <div class="a-18">Prioritas Tinggi — SLA Response 24 Jam</div>
+            </div>
+            <span class="priority-pill" id="detailPriority">TINGGI</span>
+          </div>
+
+          <h4 class="a-19">1. Data Diri & Modalitas Pelapor</h4>
+          <div class="detail-grid">
+            <div class="detail-field"><span>Nama Lengkap</span><strong id="detailNama">Ahmad Faiz Al-Faruqi</strong></div>
+            <div class="detail-field"><span>NIM / Fakultas</span><strong id="detailNim">2101026048 – Fak. Syari'ah & Hukum</strong></div>
+            <div class="detail-field"><span>Modalitas Pelapor</span><strong id="detailModalitas">SSO Terverifikasi (Identitas Dilindungi)</strong></div>
+            <div class="detail-field"><span>Kategori Laporan</span><strong id="detailCategory">Perundungan & Kerusakan Fasilitas</strong></div>
+            <div class="detail-field a-20"><span>Lokasi Kejadian</span><strong id="detailLocation">Kampus 3 · Perpustakaan Pusat (Lantai 2)</strong></div>
+          </div>
+
+          <h4 class="a-19">2. Kronologi Peristiwa</h4>
+          <div class="chronology-box" id="detailChronology">
+            "Pada hari Minggu, 18 Mei 2025 sekitar pukul 14:30 WIB di area tangga darurat Gedung B FITK Kampus 3, terjadi insiden perundungan serta kontak tanpa izin yang disaksikan oleh rekan mahasiswa, disertai kerusakan properti fasilitas umum berupa pintu loker."
+          </div>
+
+          <h4 class="a-19">3. Foto & Berkas Bukti Terlampir (Terverifikasi SHA-256)</h4>
+          <div class="attachments-grid" id="detailAttachments">
+            <div class="attachment-card">
+              <div class="attachment-icon"><i class="fa-solid fa-file-image"></i></div>
+              <div class="attachment-info">
+                <strong>foto_tkp_tangga_fitk_2.jpg</strong>
+                <span>2.4 MB • AI Face Blur Aktif</span>
+              </div>
+            </div>
+            <div class="attachment-card">
+              <div class="attachment-icon is-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+              <div class="attachment-info">
+                <strong>kronologi_chat_whatsapp.pdf</strong>
+                <span>1.1 MB • Dokumen Digital</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DESAIN TIMELINE LENGKAP DENGAN RINCIAN SAMA DENGAN USER -->
+          <h4 class="a-21">4. Timeline Penanganan Satgas (Status Real-Time)</h4>
+          <div class="tracking-timeline" id="timelineBox">
+            
+            <!-- Tahap 1 -->
+            <div class="timeline-step-item">
+              <div class="timeline-node done-node"><i class="fa-solid fa-check"></i></div>
+              <div class="timeline-header">
+                <div class="timeline-title-text">1. Laporan Diterima Sistem</div>
+                <div class="timeline-time-stamp">12 Mei 2026, 14:35 WIB</div>
+              </div>
+              <div class="timeline-desc">
+                Berkas pengaduan digital telah berhasil terenkripsi, tersimpan di server keamanan kampus, dan kode tiket diterbitkan kepada pelapor secara unik.
+              </div>
+            </div>
+
+            <!-- Tahap 2 -->
+            <div class="timeline-step-item">
+              <div class="timeline-node done-node"><i class="fa-solid fa-check"></i></div>
+              <div class="timeline-header">
+                <div class="timeline-title-text">2. Sedang Diverifikasi Tim Triage & AI Scanner</div>
+                <div class="timeline-time-stamp">12 Mei 2026, 15:10 WIB</div>
+              </div>
+              <div class="timeline-desc">
+                Sistem pemindaian dokumen awal mendeteksi kesesuaian bukti permulaan, penilaian ancaman langsung, dan penentuan yurisdiksi kode etik mahasiswa.
+              </div>
+            </div>
+
+            <!-- Tahap 3 -->
+            <div class="timeline-step-item">
+              <div class="timeline-node done-node"><i class="fa-solid fa-check"></i></div>
+              <div class="timeline-header">
+                <div class="timeline-title-text">3. Ditugaskan ke Investigator & Konselor PFA</div>
+                <div class="timeline-time-stamp">12 Mei 2026, 16:00 WIB</div>
+              </div>
+              <div class="timeline-desc">
+                Berkas resmi diserahkan kepada 2 petugas penanggung jawab independen: Tim Investigator Lapangan Satpam & Konselor Psychological First Aid (PFA).
+              </div>
+            </div>
+
+            <!-- Tahap 4 -->
+            <div class="timeline-step-item">
+              <div class="timeline-node active-node"><i class="fa-solid fa-arrows-rotate fa-spin"></i></div>
+              <div class="timeline-header">
+                <div class="timeline-title-text">
+                  4. Sesi Klarifikasi & Penanganan Mediasi
+                  <span class="status-pill-running">Sedang Berjalan</span>
+                </div>
+                <div class="timeline-time-stamp a-22">Aktif Hari Ini</div>
+              </div>
+              <div class="timeline-desc">
+                Pemeriksaan keterangan saksi kunci dan kompilasi rekaman pengawas koridor Gedung Perpustakaan Kampus 3. Pelapor dijadwalkan sesi daring tertutup.
+              </div>
+            </div>
+
+            <!-- Tahap 5 -->
+            <div class="timeline-step-item">
+              <div class="timeline-node pending-node"><i class="fa-solid fa-lock"></i></div>
+              <div class="timeline-header">
+                <div class="timeline-title-text a-23">5. Rekomendasi Sanksi Etik & Penyelesaian Kasus</div>
+                <div class="timeline-time-stamp">Tahap Berikutnya</div>
+              </div>
+              <div class="timeline-desc a-23">
+                Penerbitan Berita Acara Pemeriksaan (BAP) final, rekomendasi putusan sanksi etik kepada Rektorat, pemulihan sarana, serta monitoring jaminan keamanan jangka panjang.
+              </div>
+            </div>
+            <!-- Tahap 6 -->
+            <div class="timeline-step-item">
+              <div class="timeline-node pending-node"><i class="fa-solid fa-ban"></i></div>
+              <div class="timeline-header">
+                <div class="timeline-title-text a-23">6. Laporan Ditolak / Tidak Memenuhi Syarat</div>
+                <div class="timeline-time-stamp">Opsi Keputusan</div>
+              </div>
+              <div class="timeline-desc a-23">
+                Berkas pengaduan dinyatakan tidak memenuhi syarat substantif atau administratif berdasarkan hasil verifikasi awal Tim Satgas.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Sisi Kanan: Panel Kendali Laporan Admin (Sticky / On-Point saat discroll) -->
+        <div class="admin-control-card">
+          <div class="a-24">
+            <h3 class="a-25">
+              <i class="fa-solid fa-user-shield"></i> Kendali Status Laporan
+            </h3>
+            <span class="a-26">ADMIN SATGAS</span>
+          </div>
+
+          <p class="a-27">
+            Perbarui status laporan berdasarkan hasil investigasi riil di lapangan dan catat tindakan dalam berita acara resmi.
+          </p>
+
+          <label for="statusSelect">Ubah Status Laporan</label>
+          <select id="statusSelect">
+            <option value="verify" selected>laporan Diterima Sistem</option>
+            <option value="investigate">Sedang Diverifikasi Tim Triage & AI Scanner</option>
+            <option value="followup">Ditugaskan ke Investigator & Konselor PFA</option>
+            <option value="done">Sesi Klarifikasi & Penanganan Mediasi</option>
+            <option value="approved">Rekomendasi Sanksi Etik & Penyelesaian Kasus</option>
+            <option value="rejected" selected>Laporan Ditolak / Tidak Memenuhi Syarat</option>
+          </select>
+
+          <label for="adminNote">Catatan Berita Acara / Tindakan (Opsional)</label>
+          <textarea id="adminNote" rows="4" placeholder="Tulis catatan tindakan (misal: Konselor PFA telah menghubungi pelapor secara rahasia dan asesmen awal selesai)..."></textarea>
+
+          <button class="btn-primary a-28" id="btnSimpan">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Pembaruan Laporan
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  </template>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
